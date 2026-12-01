@@ -1,0 +1,96 @@
+{
+ "standard": {
+  "baseline_mission_time_s": 223.2,
+  "trials": [
+   {
+    "seed": 1,
+    "preset": "standard",
+    "killed": 6,
+    "orphan_tasks": 6,
+    "reassigned": 6,
+    "detect_max_s": 0.6,
+    "reassign_max_s": 0.6,
+    "reassign_p50_s": 0.5,
+    "mission_complete": true,
+    "mission_time_s": 203.0,
+    "collisions": 0,
+    "min_sep_m": 1.68
+   },
+   {
+    "seed": 2,
+    "preset": "standard",
+    "killed": 6,
+    "orphan_tasks": 7,
+    "reassigned": 7,
+    "detect_max_s": 0.35,
+    "reassign_max_s": 0.7,
+    "reassign_p50_s": 0.6,
+    "mission_complete": true,
+    "mission_time_s": 245.3,
+    "collisions": 0,
+    "min_sep_m": 2.11
+   },
+   {
+    "seed": 3,
+    "preset": "standard",
+    "killed": 6,
+    "orphan_tasks": 9,
+    "reassigned": 9,
+    "detect_max_s": 0.6,
+    "reassign_max_s": 0.6,
+    "reassign_p50_s": 0.55,
+    "mission_complete": true,
+    "mission_time_s": 243.4,
+    "collisions": 0,
+    "min_sep_m": 3.37
+   }
+  ]
+ },
+ "fast": {
+  "baseline_mission_time_s": 185.3,
+  "trials": [
+   {
+    "seed": 1,
+    "preset": "fast",
+    "killed": 6,
+    "orphan_tasks": 6,
+    "reassigned": 6,
+    "detect_max_s": 0.35,
+    "reassign_max_s": 0.4,
+    "reassign_p50_s": 0.35,
+    "mission_complete": true,
+    "mission_time_s": 266.9,
+    "collisions": 0,
+    "min_sep_m": 1.98
+   },
+   {
+    "seed": 2,
+    "preset": "fast",
+    "killed": 6,
+    "orphan_tasks": 7,
+    "reassigned": 7,
+    "detect_max_s": 0.4,
+    "reassign_max_s": 0.4,
+    "reassign_p50_s": 0.4,
+    "mission_complete": true,
+    "mission_time_s": 225.7,
+    "collisions": 0,
+    "min_sep_m": 1.82
+   },
+   {
+    "seed": 3,
+    "preset": "fast",
+    "killed": 6,
+    "orphan_tasks": 6,
+    "reassigned": 6,
+    "detect_max_s": 0.35,
+    "reassign_max_s": 0.35,
+    "reassign_p50_s": 0.35,
+    "mission_complete": true,
+    "mission_time_s": 290.2,
+    "collisions": 0,
+    "min_sep_m": 2.84
+   }
+  ]
+ }
+}

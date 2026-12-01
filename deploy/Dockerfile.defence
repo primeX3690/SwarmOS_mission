@@ -1,0 +1,8 @@
+# defence image = core + defence plugins ONLY. Build from:  python build_variant.py defence --out dist
+FROM python:3.11-slim
+WORKDIR /opt/swarmos
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+ENV SWARMOS_PROFILE=DEFENCE PYTHONUNBUFFERED=1
+CMD ["python", "-m", "ops.headless"]

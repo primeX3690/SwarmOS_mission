@@ -1,0 +1,92 @@
+{
+ "nodes": 100,
+ "area_km2": 4.0,
+ "radio_range_m": 400.0,
+ "avg_degree": 10.2,
+ "avg_mprs_per_node": 3.7,
+ "msg_bytes": 256,
+ "radios": {
+  "wifi_adhoc_6Mbps": {
+   "naive": {
+    "delivery_pct": 95.8,
+    "min_delivery_pct": 87.0,
+    "p95_node_latency_ms": 7.3,
+    "last_node_latency_ms_mean": 9.1,
+    "last_node_latency_ms_max": 11.5,
+    "transmissions_per_msg": 95.8
+   },
+   "gossip": {
+    "delivery_pct": 88.9,
+    "min_delivery_pct": 14.0,
+    "p95_node_latency_ms": 7.4,
+    "last_node_latency_ms_mean": 9.0,
+    "last_node_latency_ms_max": 13.6,
+    "transmissions_per_msg": 58.8
+   },
+   "mpr": {
+    "delivery_pct": 95.0,
+    "min_delivery_pct": 90.0,
+    "p95_node_latency_ms": 6.8,
+    "last_node_latency_ms_mean": 8.4,
+    "last_node_latency_ms_max": 12.6,
+    "transmissions_per_msg": 34.9
+   },
+   "mpr2": {
+    "delivery_pct": 98.9,
+    "min_delivery_pct": 96.0,
+    "p95_node_latency_ms": 7.5,
+    "last_node_latency_ms_mean": 9.4,
+    "last_node_latency_ms_max": 11.8,
+    "transmissions_per_msg": 74.4
+   },
+   "unicast_linkstate": {
+    "delivery_pct": 100.0,
+    "mean_hops": 3.74,
+    "latency_ms_mean": 5.2,
+    "latency_ms_p95": 9.6,
+    "latency_ms_max": 18.0
+   }
+  },
+  "fhss_900MHz_250kbps": {
+   "naive": {
+    "delivery_pct": 86.6,
+    "min_delivery_pct": 42.0,
+    "p95_node_latency_ms": 129.9,
+    "last_node_latency_ms_mean": 153.6,
+    "last_node_latency_ms_max": 210.9,
+    "transmissions_per_msg": 86.5
+   },
+   "gossip": {
+    "delivery_pct": 81.8,
+    "min_delivery_pct": 18.0,
+    "p95_node_latency_ms": 129.1,
+    "last_node_latency_ms_mean": 154.5,
+    "last_node_latency_ms_max": 226.5,
+    "transmissions_per_msg": 53.7
+   },
+   "mpr": {
+    "delivery_pct": 91.6,
+    "min_delivery_pct": 84.0,
+    "p95_node_latency_ms": 104.6,
+    "last_node_latency_ms_mean": 129.7,
+    "last_node_latency_ms_max": 162.5,
+    "transmissions_per_msg": 33.4
+   },
+   "mpr2": {
+    "delivery_pct": 94.1,
+    "min_delivery_pct": 85.0,
+    "p95_node_latency_ms": 118.0,
+    "last_node_latency_ms_mean": 143.9,
+    "last_node_latency_ms_max": 186.6,
+    "transmissions_per_msg": 69.9
+   },
+   "unicast_linkstate": {
+    "delivery_pct": 100.0,
+    "mean_hops": 3.74,
+    "latency_ms_mean": 70.6,
+    "latency_ms_p95": 125.1,
+    "latency_ms_max": 227.7
+   }
+  }
+ }
+}

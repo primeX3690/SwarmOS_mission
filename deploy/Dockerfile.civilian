@@ -1,0 +1,9 @@
+# civilian image = core + civilian plugins ONLY. Build from the output of:  python build_variant.py civilian --out dist
+# docker build -f deploy/Dockerfile.civilian -t swarmos-civilian dist/swarmos-civilian
+FROM python:3.11-slim
+WORKDIR /opt/swarmos
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+ENV SWARMOS_PROFILE=CIVILIAN PYTHONUNBUFFERED=1
+CMD ["python", "-m", "ops.headless"]

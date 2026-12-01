@@ -1,0 +1,1125 @@
+{
+ "title": "Surveillance demonstrator \u2014 situation report",
+ "sim_time_s": 180.1,
+ "mission": {
+  "id": "Ma5aa3c",
+  "tasks_done": 10,
+  "tasks_total": 10,
+  "progress_pct": 100.0
+ },
+ "drones": [
+  {
+   "id": "0",
+   "state": "landed",
+   "battery_pct": 100.0,
+   "compromised": false
+  },
+  {
+   "id": "1",
+   "state": "landed",
+   "battery_pct": 100.0,
+   "compromised": false
+  },
+  {
+   "id": "2",
+   "state": "landed",
+   "battery_pct": 82.0,
+   "compromised": false
+  },
+  {
+   "id": "3",
+   "state": "destroyed",
+   "battery_pct": 81.3,
+   "compromised": false
+  },
+  {
+   "id": "4",
+   "state": "landed",
+   "battery_pct": 100.0,
+   "compromised": false
+  },
+  {
+   "id": "5",
+   "state": "landed",
+   "battery_pct": 94.9,
+   "compromised": true
+  },
+  {
+   "id": "6",
+   "state": "landed",
+   "battery_pct": 86.6,
+   "compromised": false
+  },
+  {
+   "id": "7",
+   "state": "landed",
+   "battery_pct": 100.0,
+   "compromised": false
+  },
+  {
+   "id": "8",
+   "state": "landed",
+   "battery_pct": 100.0,
+   "compromised": false
+  },
+  {
+   "id": "9",
+   "state": "landed",
+   "battery_pct": 94.7,
+   "compromised": false
+  },
+  {
+   "id": "10",
+   "state": "landed",
+   "battery_pct": 100.0,
+   "compromised": false
+  },
+  {
+   "id": "11",
+   "state": "landed",
+   "battery_pct": 100.0,
+   "compromised": false
+  }
+ ],
+ "findings": [
+  {
+   "id": "A3",
+   "kind": "fence_breach",
+   "loc_m": [
+    9.8,
+    -23.0
+   ],
+   "gps": [
+    26.7603924,
+    83.3732985
+   ],
+   "photo_sha10": "6890962ce9",
+   "by": "5",
+   "t_detected_s": 12.9
+  },
+  {
+   "id": "A1",
+   "kind": "vehicle",
+   "loc_m": [
+    -47.7,
+    -59.3
+   ],
+   "gps": [
+    26.7600648,
+    83.3727204
+   ],
+   "photo_sha10": "c7be4922f7",
+   "by": "1",
+   "t_detected_s": 18.4
+  },
+  {
+   "id": "A2",
+   "kind": "intruder",
+   "loc_m": [
+    41.1,
+    -72.3
+   ],
+   "gps": [
+    26.7599475,
+    83.3736132
+   ],
+   "photo_sha10": "a1c7b92505",
+   "by": "6",
+   "t_detected_s": 20.5
+  },
+  {
+   "id": "A6",
+   "kind": "heat_signature",
+   "loc_m": [
+    -116.2,
+    -69.7
+   ],
+   "gps": [
+    26.7599709,
+    83.3720317
+   ],
+   "photo_sha10": "803fa8267e",
+   "by": "4",
+   "t_detected_s": 33.7
+  },
+  {
+   "id": "A8",
+   "kind": "cache",
+   "loc_m": [
+    -102.3,
+    -46.8
+   ],
+   "gps": [
+    26.7601776,
+    83.3721715
+   ],
+   "photo_sha10": "1502470b7b",
+   "by": "4",
+   "t_detected_s": 36.0
+  },
+  {
+   "id": "A4",
+   "kind": "person",
+   "loc_m": [
+    -119.3,
+    1.1
+   ],
+   "gps": [
+    26.7606099,
+    83.3720006
+   ],
+   "photo_sha10": "42c2c1d05b",
+   "by": "4",
+   "t_detected_s": 42.8
+  },
+  {
+   "id": "A7",
+   "kind": "unknown_uav",
+   "loc_m": [
+    -20.9,
+    55.1
+   ],
+   "gps": [
+    26.7610973,
+    83.3729899
+   ],
+   "photo_sha10": "8b151f85f0",
+   "by": "0",
+   "t_detected_s": 52.8
+  },
+  {
+   "id": "A5",
+   "kind": "smoke",
+   "loc_m": [
+    -124.6,
+    -10.8
+   ],
+   "gps": [
+    26.7605025,
+    83.3719473
+   ],
+   "photo_sha10": "28af346811",
+   "by": "8",
+   "t_detected_s": 73.6
+  }
+ ],
+ "evidence": {
+  "delivered_verified": [
+   {
+    "eid": "EV-0-1",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "0",
+    "kind": "photo",
+    "sha256": "4dfe914b62b6a119a068f3e7bc255a6cd99c00a9cd7f4313bb0a97628f997609",
+    "size": 250000,
+    "pos": [
+     -40.6,
+     -80.0
+    ],
+    "t": 25.1
+   },
+   {
+    "eid": "EV-0-2",
+    "reason": "ANOMALY:vehicle",
+    "drone": "0",
+    "kind": "photo",
+    "sha256": "7cc4fcb2510c5a716c51438b41e0141cad8dffdb41ad5d819915f6b8babd0f09",
+    "size": 250000,
+    "pos": [
+     -47.7,
+     -59.4
+    ],
+    "t": 26.3
+   },
+   {
+    "eid": "EV-0-3",
+    "reason": "ANOMALY:unknown_uav",
+    "drone": "0",
+    "kind": "photo",
+    "sha256": "f6e9bd0b0819b7e98d1978eadc60f16db17b4f5eb92dc705ebc4348bf5c4b776",
+    "size": 250000,
+    "pos": [
+     -20.9,
+     55.1
+    ],
+    "t": 52.8
+   },
+   {
+    "eid": "EV-0-4",
+    "reason": "FAULT:LOW_BATTERY",
+    "drone": "0",
+    "kind": "photo",
+    "sha256": "406f6b746e36b5510889352db73ff5ee9bd9c4ad2c772fb085212078165965fc",
+    "size": 250000,
+    "pos": [
+     -24.3,
+     47.6
+    ],
+    "t": 55.1
+   },
+   {
+    "eid": "EV-0-5",
+    "reason": "ANOMALY:fence_breach",
+    "drone": "0",
+    "kind": "photo",
+    "sha256": "ad1e312de908193baef358682958143d6a418631e39aa5929ea4b9ac084bc767",
+    "size": 250000,
+    "pos": [
+     10.1,
+     -22.7
+    ],
+    "t": 114.9
+   },
+   {
+    "eid": "EV-1-1",
+    "reason": "ANOMALY:vehicle",
+    "drone": "1",
+    "kind": "photo",
+    "sha256": "3f007194d2f369f946aca62747e0c96dbf3298b7dde6a451534918f224ba482c",
+    "size": 250000,
+    "pos": [
+     -47.7,
+     -59.3
+    ],
+    "t": 18.4
+   },
+   {
+    "eid": "EV-1-2",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "1",
+    "kind": "photo",
+    "sha256": "d5f2bc4c335b0cdafb6f47fa764192a61983139c071a34d78607fec6bc2f7a90",
+    "size": 250000,
+    "pos": [
+     -64.8,
+     -94.3
+    ],
+    "t": 25.1
+   },
+   {
+    "eid": "EV-1-3",
+    "reason": "FAULT:LOW_BATTERY",
+    "drone": "1",
+    "kind": "photo",
+    "sha256": "46f12178959cd9bf8ec7f152a459e83057ff54f535531420a6dedd84a259e9d2",
+    "size": 250000,
+    "pos": [
+     -57.5,
+     80.2
+    ],
+    "t": 55.1
+   },
+   {
+    "eid": "EV-1-4",
+    "reason": "ANOMALY:fence_breach",
+    "drone": "1",
+    "kind": "photo",
+    "sha256": "f96ce4ff0a56cfd69dc2daacdaa109eb481fa05e04cb2c2f09f6f4554388f88b",
+    "size": 250000,
+    "pos": [
+     10.5,
+     -22.5
+    ],
+    "t": 113.1
+   },
+   {
+    "eid": "EV-10-1",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "10",
+    "kind": "photo",
+    "sha256": "3679b780c8e35b2b0d70109944b6690abdede57960b2e3d690e0cbe6a1d22c26",
+    "size": 250000,
+    "pos": [
+     -8.0,
+     -8.1
+    ],
+    "t": 67.2
+   },
+   {
+    "eid": "EV-11-1",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "11",
+    "kind": "photo",
+    "sha256": "a7433b16526ce09fb0ef0fa525bcf9712415ab8bab6279957ccb2e3501664ed9",
+    "size": 250000,
+    "pos": [
+     -2.1,
+     -8.1
+    ],
+    "t": 68.2
+   },
+   {
+    "eid": "EV-2-1",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "2",
+    "kind": "photo",
+    "sha256": "df1b30dfeb904e08db3e5aa159d5b80c4f4aea85aacb94fbf470a5eb44068c59",
+    "size": 250000,
+    "pos": [
+     -7.4,
+     -92.3
+    ],
+    "t": 25.1
+   },
+   {
+    "eid": "EV-3-1",
+    "reason": "ANOMALY:fence_breach",
+    "drone": "3",
+    "kind": "photo",
+    "sha256": "230e7811176c3839fabc0b99a49359f25abd7e64d7e1e1b51740001e1001e64e",
+    "size": 250000,
+    "pos": [
+     9.6,
+     -23.0
+    ],
+    "t": 14.7
+   },
+   {
+    "eid": "EV-4-1",
+    "reason": "ANOMALY:vehicle",
+    "drone": "4",
+    "kind": "photo",
+    "sha256": "1c0706903270a7ac6ca45f784bba920be29ac27909b305ff928089026a2d87bd",
+    "size": 250000,
+    "pos": [
+     -47.8,
+     -59.5
+    ],
+    "t": 18.5
+   },
+   {
+    "eid": "EV-4-2",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "4",
+    "kind": "photo",
+    "sha256": "def62575a629d9d05e22ad73c898dee248693e89dd068f1fe620d452e4806897",
+    "size": 250000,
+    "pos": [
+     -79.0,
+     -79.5
+    ],
+    "t": 25.1
+   },
+   {
+    "eid": "EV-4-3",
+    "reason": "ANOMALY:heat_signature",
+    "drone": "4",
+    "kind": "photo",
+    "sha256": "d3fa34e5fc369830babc5b5e0225f91d2d7ccf88fb9773fa2b857fb723f7e142",
+    "size": 250000,
+    "pos": [
+     -116.2,
+     -69.7
+    ],
+    "t": 33.7
+   },
+   {
+    "eid": "EV-4-4",
+    "reason": "ANOMALY:cache",
+    "drone": "4",
+    "kind": "photo",
+    "sha256": "ba99545c62446f40d6f35fd5a10137ec0ffa89fdb6b21ed2810392b66e028a9b",
+    "size": 250000,
+    "pos": [
+     -102.3,
+     -46.8
+    ],
+    "t": 36.0
+   },
+   {
+    "eid": "EV-4-5",
+    "reason": "ANOMALY:person",
+    "drone": "4",
+    "kind": "photo",
+    "sha256": "618ad33d143a49b5b5937fe4e402e0529b7ff8703f59c01a14692507ee03fc07",
+    "size": 250000,
+    "pos": [
+     -119.3,
+     1.1
+    ],
+    "t": 42.8
+   },
+   {
+    "eid": "EV-5-1",
+    "reason": "ANOMALY:fence_breach",
+    "drone": "5",
+    "kind": "photo",
+    "sha256": "46e1b07842d577518dc14f02c396f403b087ecb3b21664b070945edd99c17b46",
+    "size": 250000,
+    "pos": [
+     9.8,
+     -23.0
+    ],
+    "t": 12.9
+   },
+   {
+    "eid": "EV-5-2",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "5",
+    "kind": "photo",
+    "sha256": "57d1f70d631b78af75f194f8ae9c8913338d3bff47c57431746b02300d5c99ef",
+    "size": 250000,
+    "pos": [
+     87.1,
+     -80.5
+    ],
+    "t": 25.1
+   },
+   {
+    "eid": "EV-6-1",
+    "reason": "ANOMALY:fence_breach",
+    "drone": "6",
+    "kind": "photo",
+    "sha256": "ebe283a682e183280252bc64dbf123215086f77a1251dfb44a20f887bb422f52",
+    "size": 250000,
+    "pos": [
+     9.3,
+     -22.9
+    ],
+    "t": 13.2
+   },
+   {
+    "eid": "EV-6-2",
+    "reason": "ANOMALY:intruder",
+    "drone": "6",
+    "kind": "photo",
+    "sha256": "37b2bb12ed2c01d28fa2e0f992fc1ef844aaf869d89f37817667df6fd81c06df",
+    "size": 250000,
+    "pos": [
+     41.1,
+     -72.3
+    ],
+    "t": 20.5
+   },
+   {
+    "eid": "EV-6-3",
+    "reason": "ANOMALY:intruder",
+    "drone": "6",
+    "kind": "video",
+    "sha256": "10a9aa2a012bb176638e685c81d2790cd9813a5b47587151ceead9d1bcd83089",
+    "size": 3000000,
+    "pos": [
+     41.1,
+     -72.3
+    ],
+    "t": 20.5
+   },
+   {
+    "eid": "EV-6-4",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "6",
+    "kind": "photo",
+    "sha256": "2b11b029bd01ca0c6460f30b7f8af8f450255c3acd6432accaed118840f885f0",
+    "size": 250000,
+    "pos": [
+     69.1,
+     -90.9
+    ],
+    "t": 25.1
+   },
+   {
+    "eid": "EV-7-1",
+    "reason": "ANOMALY:fence_breach",
+    "drone": "7",
+    "kind": "photo",
+    "sha256": "29299ddc7f61e9fdd719a88ba9501453a79d56f7a2e450b7306181e3d4d45ba5",
+    "size": 250000,
+    "pos": [
+     9.4,
+     -22.9
+    ],
+    "t": 14.5
+   },
+   {
+    "eid": "EV-7-2",
+    "reason": "ANOMALY:intruder",
+    "drone": "7",
+    "kind": "photo",
+    "sha256": "5d2a714f25a635a0457d8754950f0904b38d3e6af3fc7d18f382964cd480b9d6",
+    "size": 250000,
+    "pos": [
+     41.1,
+     -72.3
+    ],
+    "t": 21.8
+   },
+   {
+    "eid": "EV-7-3",
+    "reason": "ANOMALY:intruder",
+    "drone": "7",
+    "kind": "video",
+    "sha256": "38614e64a3bd820710b19f2f14a8e1c721c285c197d1f6b0f55028771acddcc3",
+    "size": 3000000,
+    "pos": [
+     41.1,
+     -72.3
+    ],
+    "t": 21.8
+   },
+   {
+    "eid": "EV-7-4",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "7",
+    "kind": "photo",
+    "sha256": "3dfbb66b3e924e9938d39d8034b595af784c4658f1f9b656084e24a0e354796b",
+    "size": 250000,
+    "pos": [
+     40.0,
+     -90.9
+    ],
+    "t": 25.1
+   },
+   {
+    "eid": "EV-8-1",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "8",
+    "kind": "photo",
+    "sha256": "7db478fc15529e4f6adf3c0617152bd39b3cacf6a2f2e84cc2a00661a0b25e96",
+    "size": 250000,
+    "pos": [
+     -94.9,
+     -72.2
+    ],
+    "t": 25.1
+   },
+   {
+    "eid": "EV-8-2",
+    "reason": "ANOMALY:person",
+    "drone": "8",
+    "kind": "photo",
+    "sha256": "8c272c33b751812c7a8a9e5b40e8c27519def98282e1775742efec0856530127",
+    "size": 250000,
+    "pos": [
+     -119.3,
+     2.0
+    ],
+    "t": 72.0
+   },
+   {
+    "eid": "EV-8-3",
+    "reason": "ANOMALY:smoke",
+    "drone": "8",
+    "kind": "photo",
+    "sha256": "2779f40595994f05e66ea95e89871a84ca83351ca6ac08541382a009f82f73de",
+    "size": 250000,
+    "pos": [
+     -124.6,
+     -10.8
+    ],
+    "t": 73.6
+   },
+   {
+    "eid": "EV-8-4",
+    "reason": "ANOMALY:heat_signature",
+    "drone": "8",
+    "kind": "photo",
+    "sha256": "58d2b233161364de6a60c825599cf4754b248fff75b6203ebb9588d041910933",
+    "size": 250000,
+    "pos": [
+     -116.1,
+     -69.1
+    ],
+    "t": 81.9
+   },
+   {
+    "eid": "EV-9-1",
+    "reason": "ANOMALY:fence_breach",
+    "drone": "9",
+    "kind": "photo",
+    "sha256": "896b5cee929827e08912c0002c8981d37763dce10c9d36fbcd11920b4abc8951",
+    "size": 250000,
+    "pos": [
+     10.0,
+     -22.7
+    ],
+    "t": 13.8
+   },
+   {
+    "eid": "EV-9-2",
+    "reason": "FAULT:GNSS_LOST",
+    "drone": "9",
+    "kind": "photo",
+    "sha256": "2ee9296ca4bdf39de90b43720389a9bfc784546d5c2a3cb2dfea4439a6bacb6e",
+    "size": 250000,
+    "pos": [
+     88.5,
+     -61.9
+    ],
+    "t": 25.1
+   }
+  ],
+  "committed_in_ledger": 37,
+  "pending": 3,
+  "rejected_hash_mismatch": 0
+ },
+ "incidents": [
+  {
+   "t": 0.1,
+   "by": "10",
+   "event": "RTH_SYNC",
+   "detail": "10|nodes=2|reports=0"
+  },
+  {
+   "t": 0.1,
+   "by": "11",
+   "event": "RTH_SYNC",
+   "detail": "11|nodes=2|reports=0"
+  },
+  {
+   "t": 50.9,
+   "by": "3",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=50.9"
+  },
+  {
+   "t": 51.7,
+   "by": "0",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.7"
+  },
+  {
+   "t": 51.8,
+   "by": "0",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.8"
+  },
+  {
+   "t": 51.8,
+   "by": "1",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.8"
+  },
+  {
+   "t": 51.8,
+   "by": "2",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.8"
+  },
+  {
+   "t": 51.8,
+   "by": "4",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.8"
+  },
+  {
+   "t": 51.8,
+   "by": "6",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.8"
+  },
+  {
+   "t": 51.8,
+   "by": "7",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.8"
+  },
+  {
+   "t": 51.8,
+   "by": "8",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.8"
+  },
+  {
+   "t": 51.8,
+   "by": "9",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.8"
+  },
+  {
+   "t": 51.8,
+   "by": "10",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.8"
+  },
+  {
+   "t": 51.8,
+   "by": "11",
+   "event": "KEY_REVOKED",
+   "detail": "5|t=51.8"
+  },
+  {
+   "t": 55.1,
+   "by": "0",
+   "event": "BATTERY_ROTATE",
+   "detail": "0|bat=29"
+  },
+  {
+   "t": 55.1,
+   "by": "1",
+   "event": "BATTERY_ROTATE",
+   "detail": "1|bat=29"
+  },
+  {
+   "t": 78.5,
+   "by": "0",
+   "event": "RTH_SYNC",
+   "detail": "0|nodes=81|reports=9"
+  },
+  {
+   "t": 85.2,
+   "by": "1",
+   "event": "RTH_SYNC",
+   "detail": "1|nodes=92|reports=8"
+  },
+  {
+   "t": 86.7,
+   "by": "3",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "0",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "1",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "2",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "4",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "5",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "6",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "7",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "8",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "9",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "10",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 86.8,
+   "by": "11",
+   "event": "THREAT_CONFIRMED",
+   "detail": "T1|k=2"
+  },
+  {
+   "t": 90.1,
+   "by": "10",
+   "event": "DRONE_LOST",
+   "detail": "3|t=90.1"
+  },
+  {
+   "t": 115.9,
+   "by": "0",
+   "event": "DRONE_LOST",
+   "detail": "3|t=115.9"
+  },
+  {
+   "t": 115.9,
+   "by": "1",
+   "event": "DRONE_LOST",
+   "detail": "3|t=115.9"
+  },
+  {
+   "t": 115.9,
+   "by": "2",
+   "event": "DRONE_LOST",
+   "detail": "3|t=115.9"
+  },
+  {
+   "t": 115.9,
+   "by": "4",
+   "event": "DRONE_LOST",
+   "detail": "3|t=115.9"
+  },
+  {
+   "t": 115.9,
+   "by": "5",
+   "event": "DRONE_LOST",
+   "detail": "3|t=115.9"
+  },
+  {
+   "t": 115.9,
+   "by": "6",
+   "event": "DRONE_LOST",
+   "detail": "3|t=115.9"
+  },
+  {
+   "t": 115.9,
+   "by": "7",
+   "event": "DRONE_LOST",
+   "detail": "3|t=115.9"
+  },
+  {
+   "t": 115.9,
+   "by": "8",
+   "event": "DRONE_LOST",
+   "detail": "3|t=115.9"
+  },
+  {
+   "t": 115.9,
+   "by": "9",
+   "event": "DRONE_LOST",
+   "detail": "3|t=115.9"
+  },
+  {
+   "t": 115.9,
+   "by": "11",
+   "event": "DRONE_LOST",
+   "detail": "3|t=115.9"
+  },
+  {
+   "t": 135.2,
+   "by": "0",
+   "event": "RTH",
+   "detail": "0|mission-complete"
+  },
+  {
+   "t": 135.2,
+   "by": "2",
+   "event": "RTH",
+   "detail": "2|mission-complete"
+  },
+  {
+   "t": 135.2,
+   "by": "4",
+   "event": "RTH",
+   "detail": "4|mission-complete"
+  },
+  {
+   "t": 135.2,
+   "by": "5",
+   "event": "RTH",
+   "detail": "5|mission-complete"
+  },
+  {
+   "t": 135.2,
+   "by": "6",
+   "event": "RTH",
+   "detail": "6|mission-complete"
+  },
+  {
+   "t": 135.2,
+   "by": "7",
+   "event": "RTH",
+   "detail": "7|mission-complete"
+  },
+  {
+   "t": 135.2,
+   "by": "8",
+   "event": "RTH",
+   "detail": "8|mission-complete"
+  },
+  {
+   "t": 135.2,
+   "by": "9",
+   "event": "RTH",
+   "detail": "9|mission-complete"
+  },
+  {
+   "t": 135.2,
+   "by": "10",
+   "event": "RTH",
+   "detail": "10|mission-complete"
+  },
+  {
+   "t": 140.1,
+   "by": "11",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 140.1,
+   "by": "11",
+   "event": "RTH",
+   "detail": "11|mission-complete"
+  },
+  {
+   "t": 140.2,
+   "by": "0",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 140.2,
+   "by": "1",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 140.2,
+   "by": "1",
+   "event": "RTH",
+   "detail": "1|mission-complete"
+  },
+  {
+   "t": 140.2,
+   "by": "2",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 140.2,
+   "by": "4",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 140.2,
+   "by": "5",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 140.2,
+   "by": "6",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 140.2,
+   "by": "7",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 140.2,
+   "by": "8",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 140.2,
+   "by": "9",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 140.2,
+   "by": "10",
+   "event": "THREAT_CLEARED",
+   "detail": "T1"
+  },
+  {
+   "t": 156.2,
+   "by": "0",
+   "event": "RTH_SYNC",
+   "detail": "0|nodes=144|reports=10"
+  },
+  {
+   "t": 159.5,
+   "by": "4",
+   "event": "RTH_SYNC",
+   "detail": "4|nodes=145|reports=9"
+  },
+  {
+   "t": 160.6,
+   "by": "8",
+   "event": "RTH_SYNC",
+   "detail": "8|nodes=145|reports=10"
+  },
+  {
+   "t": 162.3,
+   "by": "10",
+   "event": "RTH_SYNC",
+   "detail": "10|nodes=146|reports=8"
+  },
+  {
+   "t": 163.3,
+   "by": "10",
+   "event": "DRONE_LOST",
+   "detail": "4|t=163.3"
+  },
+  {
+   "t": 169.0,
+   "by": "1",
+   "event": "RTH_SYNC",
+   "detail": "1|nodes=149|reports=9"
+  },
+  {
+   "t": 170.8,
+   "by": "11",
+   "event": "RTH_SYNC",
+   "detail": "11|nodes=150|reports=8"
+  },
+  {
+   "t": 173.2,
+   "by": "7",
+   "event": "RTH_SYNC",
+   "detail": "7|nodes=151|reports=10"
+  },
+  {
+   "t": 174.8,
+   "by": "5",
+   "event": "RTH_SYNC",
+   "detail": "5|nodes=157|reports=8"
+  },
+  {
+   "t": 175.0,
+   "by": "9",
+   "event": "RTH_SYNC",
+   "detail": "9|nodes=152|reports=9"
+  },
+  {
+   "t": 176.8,
+   "by": "6",
+   "event": "RTH_SYNC",
+   "detail": "6|nodes=153|reports=9"
+  },
+  {
+   "t": 177.6,
+   "by": "2",
+   "event": "RTH_SYNC",
+   "detail": "2|nodes=154|reports=8"
+  }
+ ],
+ "comms": {
+  "ground_link_up": true,
+  "gps_cut": false,
+  "mode": "AUTO",
+  "uplink_up": true,
+  "forged_messages_rejected": 10053
+ },
+ "ledger": {
+  "status": "VERIFIED (SHA-256+Ed25519)",
+  "events": 155
+ },
+ "integrity": {
+  "root_sha256": "fedd21a89b4ff2d9840a2e7521077ad9ba82e9b496d9f8849f8efd6aad86702c",
+  "signature": "cea0ceafd1332d6d77c0f9b5e2aded16c888151ad3380e1cbbc01bab1ed7cc129e5cccf9dc992a3876c988773e927ba933f02d1019be38301b41c8a9981cf905",
+  "signer_public_key": "28b9792de002a3f95966c1f6e7fcedcb082e71b0ea25cfefcba2dcc29e8001f5",
+  "key_encoding": "hex",
+  "sig_encoding": "hex"
+ }
+}

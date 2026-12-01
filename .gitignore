@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+cpp/nav_node
+cpp/nav_node_civilian
+cpp/nav_node_defence
+dist/
+_build_flags.py

@@ -1,0 +1,350 @@
+{
+  "generated_at": "2026-11-27 09:53:56",
+  "runs_per_test": 20,
+  "results": {
+    "collision_avoidance": {
+      "collision_events": {
+        "mean": 0,
+        "stdev": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "min_pairwise_distance": {
+        "mean": 1.3937,
+        "stdev": 0.2499,
+        "min": 0.632,
+        "max": 1.741
+      }
+    },
+    "formation_grid": {
+      "shape": [
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid",
+        "grid"
+      ],
+      "mean_position_error": {
+        "mean": 4.0696,
+        "stdev": 0.3141,
+        "min": 3.5232,
+        "max": 4.4821
+      },
+      "max_position_error": {
+        "mean": 5.7616,
+        "stdev": 0.2474,
+        "min": 5.2226,
+        "max": 5.9993
+      }
+    },
+    "formation_circle": {
+      "shape": [
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle",
+        "circle"
+      ],
+      "mean_position_error": {
+        "mean": 4.0699,
+        "stdev": 0.3141,
+        "min": 3.5237,
+        "max": 4.4824
+      },
+      "max_position_error": {
+        "mean": 5.7619,
+        "stdev": 0.2475,
+        "min": 5.2221,
+        "max": 6.0
+      }
+    },
+    "formation_v": {
+      "shape": [
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v",
+        "v"
+      ],
+      "mean_position_error": {
+        "mean": 4.0718,
+        "stdev": 0.314,
+        "min": 3.5257,
+        "max": 4.4838
+      },
+      "max_position_error": {
+        "mean": 5.7638,
+        "stdev": 0.2464,
+        "min": 5.2292,
+        "max": 5.9994
+      }
+    },
+    "formation_expanding_square": {
+      "shape": [
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square",
+        "expanding_square"
+      ],
+      "mean_position_error": {
+        "mean": 4.0694,
+        "stdev": 0.3141,
+        "min": 3.523,
+        "max": 4.482
+      },
+      "max_position_error": {
+        "mean": 5.7616,
+        "stdev": 0.2473,
+        "min": 5.223,
+        "max": 5.9998
+      }
+    },
+    "obstacle_avoidance": {
+      "obstacle_penetrations": {
+        "mean": 2,
+        "stdev": 3.6992,
+        "min": 0,
+        "max": 12
+      },
+      "min_distance_to_obstacle": {
+        "mean": 3.4057,
+        "stdev": 1.2491,
+        "min": 0.42,
+        "max": 6.624
+      }
+    },
+    "threat_flee": {
+      "drones_escaped": {
+        "mean": 14.95,
+        "stdev": 0.2236,
+        "min": 14,
+        "max": 15
+      },
+      "total": {
+        "mean": 15,
+        "stdev": 0.0,
+        "min": 15,
+        "max": 15
+      },
+      "escape_rate": {
+        "mean": 0.9967,
+        "stdev": 0.015,
+        "min": 0.933,
+        "max": 1.0
+      }
+    },
+    "threat_surround": {
+      "drones_in_ring_tolerance": {
+        "mean": 12.95,
+        "stdev": 1.6376,
+        "min": 10,
+        "max": 15
+      },
+      "total": {
+        "mean": 15,
+        "stdev": 0.0,
+        "min": 15,
+        "max": 15
+      },
+      "mean_ring_error": {
+        "mean": 0.2481,
+        "stdev": 0.0615,
+        "min": 0.146,
+        "max": 0.345
+      }
+    },
+    "fault_tolerance": {
+      "victim_events_before_loss": {
+        "mean": 6,
+        "stdev": 0.0,
+        "min": 6,
+        "max": 6
+      },
+      "nearest_survivor_events_after_sync": {
+        "mean": 11,
+        "stdev": 0.0,
+        "min": 11,
+        "max": 11
+      },
+      "mission_data_loss": {
+        "mean": 0,
+        "stdev": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "dag_tamper_baseline_blind_merge": {
+      "nodes_that_received_tampered_data": {
+        "mean": 8,
+        "stdev": 0.0,
+        "min": 8,
+        "max": 8
+      },
+      "nodes_flagged_by_post_hoc_validation": {
+        "mean": 8,
+        "stdev": 0.0,
+        "min": 8,
+        "max": 8
+      },
+      "post_hoc_detection_rate": {
+        "mean": 1.0,
+        "stdev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "dag_tamper_hardened_rejection": {
+      "honest_nodes": {
+        "mean": 7,
+        "stdev": 0.0,
+        "min": 7,
+        "max": 7
+      },
+      "honest_nodes_infected": {
+        "mean": 0,
+        "stdev": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "honest_nodes_that_quarantined_attacker": {
+        "mean": 7,
+        "stdev": 0.0,
+        "min": 7,
+        "max": 7
+      },
+      "honest_ledgers_consistent": {
+        "mean": 1,
+        "stdev": 0.0,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "dag_forged_event_baseline_hash_only": {
+      "honest_nodes": {
+        "mean": 7,
+        "stdev": 0.0,
+        "min": 7,
+        "max": 7
+      },
+      "honest_nodes_holding_forged_event": {
+        "mean": 7,
+        "stdev": 0.0,
+        "min": 7,
+        "max": 7
+      },
+      "forged_event_passes_validation": {
+        "mean": 7,
+        "stdev": 0.0,
+        "min": 7,
+        "max": 7
+      },
+      "forged_event_acceptance_rate": {
+        "mean": 1.0,
+        "stdev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "dag_forged_event_hardened_signed": {
+      "honest_nodes": {
+        "mean": 7,
+        "stdev": 0.0,
+        "min": 7,
+        "max": 7
+      },
+      "honest_nodes_holding_forged_event": {
+        "mean": 0,
+        "stdev": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "forged_event_passes_validation": {
+        "mean": 0,
+        "stdev": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "forged_event_acceptance_rate": {
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "mesh_sync_convergence": {
+      "rounds_to_full_consensus": {
+        "mean": 2,
+        "stdev": 0.0,
+        "min": 2,
+        "max": 2
+      },
+      "final_ledger_size": {
+        "mean": 16,
+        "stdev": 0.0,
+        "min": 16,
+        "max": 16
+      }
+    }
+  }
+}

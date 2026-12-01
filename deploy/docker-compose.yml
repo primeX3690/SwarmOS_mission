@@ -1,0 +1,7 @@
+# Customer-specific stack: core + exactly one plugin image + their signed model volume. NOT build-tested here (no Docker in dev sandbox).
+services:
+  civilian-mining:
+    image: swarmos-civilian
+    volumes:
+      - ./models/bharatmines:/opt/swarmos/models:ro
+      - ./keys/vendor.pub:/opt/swarmos/keys/vendor.pub:ro
