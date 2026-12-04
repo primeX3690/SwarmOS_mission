@@ -13,7 +13,7 @@ python -m pip install pytest
 python tests/run_sitl_validation.py
 ```
 
-The runner prints one PASS/FAIL/SKIP table for both modes. It checks kinematics, authenticated TDMA join/leave and slot uniqueness, EKF/GPS rejection, link autonomy, store-and-forward, UWB navigation, the local C++ navigation/safety code, sector actions and package isolation. SKIP means an optional external dependency or device is unavailable; it is not a successful physical-camera or PX4 test.
+The runner prints one PASS/FAIL/SKIP table for both modes. It checks kinematics, authenticated TDMA join/leave and slot uniqueness, EKF/GPS rejection, 6-DoF turn banking, stall protection and wind-gust attitude recovery, link autonomy, store-and-forward, UWB navigation, the local C++ navigation/safety code, sector actions and package isolation. SKIP means an optional external dependency or device is unavailable; it is not a successful physical-camera or PX4 test.
 
 ## 2. Start the interactive simulator and its GCS
 
@@ -126,6 +126,8 @@ With the interactive launcher, these environment settings and the GCS URL are se
 Suggested key sequence: press `F1`; confirm the selected mission and fleet movement; use `X/Z` to verify the sector and HUD labels; press `A`, `N`, and `W` and check the on-screen result notifications; press `Q` and then `V` to observe GPS and link mode changes; press `S` to join a reserve; finish with `R` or `F5`. `F2` combines the two dropout tests if a single combined test is preferred.
 
 On the GCS, verify the live map, battery and mode list, alert feed, and exactly three manifest-provided action buttons. In `-Interactive` mode, the same GUI drone telemetry is sent to the GCS. In headless mode, the standalone `gcs_dashboard.sitl` process supplies that telemetry. GCS button requests remain marked `requires_operator_review`.
+
+The interactive simulator advances a six-axis rigid-body model (position, velocity, Euler attitude and body rates) with profile-specific inertia, aerodynamic drag, wind disturbance and cascaded attitude/rate control. In the GCS, select an aircraft in the Attitude panel to inspect its roll, pitch and yaw on the artificial horizon; attitude telemetry is published in degrees.
 
 ## 4. Optional PX4 + Gazebo SITL in WSL2/Ubuntu
 

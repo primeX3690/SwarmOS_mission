@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 CORE_TESTS = (
     'tests/test_vehicle_profiles.py',
+    'tests/test_dynamics_6dof.py',
     'tests/test_core_extensions.py',
     'tests/test_context_keys.py',
     'tests/test_store_forward.py',
@@ -202,6 +203,7 @@ def _gcs_sitl_case(mode, sector):
                     SimpleNamespace(
                         id='GUI-1', position=SimpleNamespace(x=1.0, z=2.0),
                         battery=88.0, state='flying', autonomy_mode='EDGE_AUTONOMOUS',
+                        attitude=(0.25, -0.5, 1.0),
                     ),
                 ])
                 deadline = time.monotonic() + 5.0
@@ -215,8 +217,11 @@ def _gcs_sitl_case(mode, sector):
                     (drone for drone in state['drones'] if drone['drone_id'] == 'GUI-1'),
                     None,
                 )
-                if gui_drone is None or gui_drone['mode'] != 'EDGE_AUTONOMOUS':
-                    raise AssertionError('interactive GUI telemetry was not published to GCS')
+                if (gui_drone is None or gui_drone['mode'] != 'EDGE_AUTONOMOUS' or
+                        abs(gui_drone['roll'] - 14.3239) > 0.01 or
+                        abs(gui_drone['pitch'] + 28.6479) > 0.01 or
+                        abs(gui_drone['yaw'] - 57.2958) > 0.01):
+                    raise AssertionError('interactive GUI attitude telemetry was not published to GCS')
                 for action_number in (1, 2, 3):
                     action = _post_action(f'{base_url}/api/actions/{action_number}')
                     if not action['requires_operator_review'] or action['label'] != manifest['actions'][action_number - 1]:
@@ -281,6 +286,12 @@ int main() {
   }
   const Vec3 velocity = safety_velocity(position, {10,0,0}, {}, {}, 5.0);
   if (std::abs(norm(velocity) - 5.0) > 1e-8) return 3;
+  const FlightCommand command = safety_flight_command(
+      position, {4,0,0}, {0,2,4}, {}, {}, 6.0, 0.1);
+  if (norm(command.velocity) > 6.0 || command.velocity.y <= 0.0 ||
+      std::abs(command.bank_rad) < 1e-3 || std::abs(command.pitch_rad) < 1e-3 ||
+      std::abs(command.yaw_rad) < 1e-3)
+    return 4;
   return 0;
 }
 '''
@@ -326,7 +337,43 @@ int main() {
     except Exception as error:
         return _result('C++ nav and safety kernels', 'FAIL', error)
     return _result('C++ nav and safety kernels', 'PASS',
-                   'both profile builds; 3.5 m separation correction; six obstacle directions; speed clamp')
+                   'both profile builds; separation and obstacle kernels; 3D velocity, bank and pitch commands')
+
+
+def _sixdof_case():
+    try:
+        from core.dynamics_6dof import Dynamics6DOF, RigidBodyState
+
+        aircraft = Dynamics6DOF(
+            'FIXED_WING',
+            RigidBodyState((0.0, 10.0, 0.0), (4.0, 0.0, 0.0)),
+        )
+        max_roll = 0.0
+        max_pitch = 0.0
+        for _ in range(50):
+            state = aircraft.step((0.0, 1.0, 4.0), 0.02, target_altitude=14.0)
+            max_roll = max(max_roll, abs(state.attitude[0]))
+            max_pitch = max(max_pitch, abs(state.attitude[1]))
+        if max_roll < 0.08 or max_pitch < 0.08:
+            raise AssertionError('fixed-wing turn did not produce bank and climb pitch')
+        if (state.velocity[0] ** 2 + state.velocity[2] ** 2) ** 0.5 < aircraft.profile.stall_speed:
+            raise AssertionError('fixed-wing airspeed fell below stall protection')
+
+        quad = Dynamics6DOF(
+            'QUADCOPTER',
+            RigidBodyState((0.0, 10.0, 0.0), (0.0, 0.0, 0.0), (0.25, -0.15, 0.0)),
+        )
+        for _ in range(75):
+            quad.step((0.0, 0.0, 0.0), 0.02, wind_acceleration=(2.0, 0.0, 1.0),
+                      target_altitude=10.0)
+        for _ in range(200):
+            recovered = quad.step((0.0, 0.0, 0.0), 0.02, target_altitude=10.0)
+        if max(abs(recovered.attitude[0]), abs(recovered.attitude[1])) > 0.06:
+            raise AssertionError('quadrotor failed to recover attitude after wind gust')
+    except Exception as error:
+        return _result('6-DoF turn / stall / gust recovery', 'FAIL', error)
+    return _result('6-DoF turn / stall / gust recovery', 'PASS',
+                   'fixed-wing bank and climb pitch; stall-speed floor; quadrotor attitude recovery')
 
 
 def _availability_results():
@@ -391,6 +438,7 @@ def main():
         'CIVILIAN', ['tests/test_build_packager.py'],
     ))
     results.append(_cpp_case())
+    results.append(_sixdof_case())
     for mode, sector in (('CIVILIAN', 'MINING'), ('DEFENCE', 'ISR')):
         try:
             results.append(_gcs_sitl_case(mode, sector))

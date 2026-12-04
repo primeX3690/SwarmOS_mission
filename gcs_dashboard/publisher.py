@@ -2,6 +2,7 @@
 
 import json
 import logging
+import math
 import threading
 import time
 from urllib.error import URLError
@@ -37,6 +38,7 @@ class TelemetryPublisher:
             if getattr(drone, 'state', None) == 'destroyed':
                 continue
             mode = getattr(drone, 'autonomy_mode', default_mode)
+            attitude = getattr(drone, 'attitude', (0.0, 0.0, 0.0))
             snapshot.append({
                 'drone_id': str(drone.id),
                 'x': float(drone.position.x),
@@ -44,6 +46,9 @@ class TelemetryPublisher:
                 'battery': float(drone.battery),
                 'mode': mode if mode in ('LINK_ACTIVE', 'EDGE_AUTONOMOUS') else default_mode,
                 'state': str(getattr(drone, 'state', 'unknown')),
+                'roll': math.degrees(float(attitude[0])),
+                'pitch': math.degrees(float(attitude[1])),
+                'yaw': math.degrees(float(attitude[2])),
                 'timestamp': time.time(),
             })
         encoded = json.dumps({'drones': snapshot}, allow_nan=False).encode('utf-8')

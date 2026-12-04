@@ -187,9 +187,16 @@ class OpsOverlay:
             estimator = self.ekf_estimators[node_id]
             velocity = (float(drone.velocity.x), float(drone.velocity.y), float(drone.velocity.z))
             previous = self._fusion_velocity[node_id]
-            accel = tuple((velocity[i] - previous[i]) / dt for i in range(3)) if dt > 0 else (0.0, 0.0, 0.0)
+            accel = getattr(
+                drone, 'acceleration',
+                tuple((velocity[i] - previous[i]) / dt for i in range(3)),
+            )
             estimator.predict(accel, dt, wind_sigma=float(getattr(drone, 'wind_sigma', 0.0)),
-                              low_light=bool(getattr(drone, 'low_light', False)))
+                              low_light=bool(getattr(drone, 'low_light', False)),
+                              gyro=getattr(drone, 'angular_rates', (0.0, 0.0, 0.0)))
+            measured_attitude = getattr(drone, 'attitude', None)
+            if measured_attitude is not None:
+                estimator.update_attitude(measured_attitude)
             flow = getattr(drone, 'optical_flow_velocity', (velocity[0], velocity[2]))
             estimator.update_optical_flow(
                 float(flow[0]), float(flow[1]), quality=float(getattr(drone, 'vio_quality', 1.0)),
@@ -204,6 +211,8 @@ class OpsOverlay:
             estimator.update_gps(gps, available=gps_ok)
             drone.fused_position = estimator.position
             drone.fused_velocity = estimator.velocity
+            drone.fused_attitude = estimator.attitude
+            drone.fused_angular_rates = estimator.angular_rates
             self._fusion_velocity[node_id] = velocity
 
             manager = self.autonomy_managers[node_id]

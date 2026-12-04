@@ -5,6 +5,7 @@
   const ctx = canvas.getContext('2d');
   const fleetNode = document.querySelector('#fleet');
   const alertsNode = document.querySelector('#alerts');
+  const attitudeSelect = document.querySelector('#attitude-drone');
   let manifest = null;
   let socket = null;
   let listDirty = true;
@@ -133,6 +134,17 @@
     if (!listDirty) return;
     listDirty = false;
     const rows = [...drones.values()].sort((a, b) => a.drone_id.localeCompare(b.drone_id));
+    const previousSelection = attitudeSelect.value;
+    attitudeSelect.replaceChildren();
+    for (const drone of rows) {
+      const option = document.createElement('option');
+      option.value = drone.drone_id;
+      option.textContent = `D${drone.drone_id}`;
+      attitudeSelect.append(option);
+    }
+    if (rows.some(drone => drone.drone_id === previousSelection)) attitudeSelect.value = previousSelection;
+    else if (rows.length) attitudeSelect.value = rows[0].drone_id;
+    renderAttitude();
     document.querySelector('#fleet-count').textContent = `${rows.length} aircraft`;
     const linkCount = rows.filter(d => d.mode === 'LINK_ACTIVE').length;
     document.querySelector('#mode-summary').textContent = `${linkCount} LINK ACTIVE · ${rows.length - linkCount} EDGE AUTONOMOUS`;
@@ -164,6 +176,21 @@
     alertsNode.replaceChildren(alertFragment);
   }
 
+  function renderAttitude() {
+    const drone = drones.get(attitudeSelect.value);
+    const roll = drone ? Number(drone.roll) || 0 : 0;
+    const pitch = drone ? Number(drone.pitch) || 0 : 0;
+    const yaw = drone ? Number(drone.yaw) || 0 : 0;
+    document.querySelector('#horizon-scene').style.transform =
+      `translateY(${pitch * 1.4}px) rotate(${-roll}deg)`;
+    document.querySelector('#attitude-readout').textContent =
+      `ROLL ${roll.toFixed(1)}° · PITCH ${pitch.toFixed(1)}° · YAW ${yaw.toFixed(1)}°`;
+    document.querySelector('#attitude-indicator').setAttribute(
+      'aria-label', `Artificial horizon for ${drone ? `D${drone.drone_id}` : 'no aircraft'}: roll ${roll.toFixed(1)} degrees, pitch ${pitch.toFixed(1)} degrees`,
+    );
+  }
+
+  attitudeSelect.addEventListener('change', renderAttitude);
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('keydown', event => {
     if (!event.altKey || event.ctrlKey || event.metaKey || !['1', '2', '3'].includes(event.key)) return;

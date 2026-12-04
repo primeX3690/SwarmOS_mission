@@ -10,13 +10,10 @@ from config import (
     MODE_A_COLOR,
     TAKEOFF_SPEED,
     LANDING_SPEED,
-    MAX_SPEED_FACTOR,
     BATTERY_LOW_THRESHOLD,
     BATTERY_CHARGE_RATE,
 )
-from physics import apply_gravity_correction
 from navigation import Navigator, nav_pos
-from core.vehicle_profiles import constrain_velocity
 
 
 class Drone(Entity):
@@ -41,6 +38,10 @@ class Drone(Entity):
 
         self.id = drone_id
         self.vehicle_profile = 'QUADCOPTER'
+        self.dynamics_6dof = None
+        self.attitude = (0.0, 0.0, 0.0)
+        self.angular_rates = (0.0, 0.0, 0.0)
+        self.acceleration = (0.0, 0.0, 0.0)
         self.ledger  = []
 
         self.gnss_denied = False
@@ -140,6 +141,36 @@ class Drone(Entity):
         if self.state == 'flying':
             self.state = 'rth'
 
+    def _move_with_6dof(self, dt, wind_force=None):
+        from core.dynamics_6dof import Dynamics6DOF, RigidBodyState
+
+        if self.dynamics_6dof is None or self.dynamics_6dof.vehicle_type != self.vehicle_profile:
+            yaw = math.atan2(self.velocity.z, self.velocity.x)
+            initial = RigidBodyState(
+                position=(self.position.x, self.position.y, self.position.z),
+                velocity=(self.velocity.x, self.velocity.y, self.velocity.z),
+                attitude=(self.attitude[0], self.attitude[1], yaw),
+                angular_rates=self.angular_rates,
+            )
+            self.dynamics_6dof = Dynamics6DOF(self.vehicle_profile, initial)
+        else:
+            self.dynamics_6dof.state.position = (self.position.x, self.position.y, self.position.z)
+
+        disturbance = wind_force or Vec3(0, 0, 0)
+        state = self.dynamics_6dof.step(
+            (self.velocity.x, self.velocity.y, self.velocity.z), dt,
+            wind_acceleration=(disturbance.x, disturbance.y, disturbance.z),
+            target_altitude=self.target_flight_height,
+        )
+        self.position = Vec3(*state.position)
+        self.velocity = Vec3(*state.velocity)
+        self.attitude = state.attitude
+        self.angular_rates = state.angular_rates
+        self.acceleration = state.acceleration
+        self.rotation_x = math.degrees(state.attitude[1])
+        self.rotation_y = math.degrees(state.attitude[2])
+        self.rotation_z = math.degrees(state.attitude[0])
+
 
 
     # def move(self, dt):
@@ -166,10 +197,7 @@ class Drone(Entity):
             if dist > 0.3:
                 direction = to_home.normalized()
                 self.velocity = Vec3(direction.x * DRONE_SPEED, self.velocity.y, direction.z * DRONE_SPEED)
-                constrain_velocity(self, dt)
-                apply_gravity_correction(self, dt)
-                self.position += self.velocity * dt
-                self.look_at(self.position + Vec3(direction.x, 0, direction.z))
+                self._move_with_6dof(dt, wind_force)
             else:
                 # BUGFIX: pehle yahin seedha 'landed' set ho jaata tha — drone flight height
                 # pe hawa mein 'landed' ban jaata tha. Ab proper landing sequence se utarta hai.
@@ -205,6 +233,10 @@ class Drone(Entity):
                 self.y = 0.3
                 self.velocity = Vec3(0, 0, 0)
                 self.state = 'landed'
+                self.dynamics_6dof = None
+                self.attitude = (0.0, 0.0, 0.0)
+                self.angular_rates = (0.0, 0.0, 0.0)
+                self.rotation_x = self.rotation_y = self.rotation_z = 0.0
             return
 
         # --- Landed: stay still until reactivated ---
@@ -217,20 +249,7 @@ class Drone(Entity):
         # --- Flying: normal behavior ---
         # (BUGFIX: GNSS-denied 'wobble' hata diya — wo fake tha. Denial ka asar ab navigation
         #  belief ke through aata hai, drone ki physical motion pe random jitter ke through nahi.)
-        if wind_force is not None:
-            self.velocity += wind_force * dt
-
-        # BUGFIX: speed cap — Mode B / obstacle-push / threat-flee / wind velocity mein
-        # accumulate hote the aur drone DRONE_SPEED se kai guna tez ho jaata tha
-        # (Mode A mein har frame normalize hota hai, Mode B mein nahi).
-        constrain_velocity(self, dt, fallback_max_speed=DRONE_SPEED * MAX_SPEED_FACTOR)
-
-        # Altitude hold: real vertical dynamics (gravity vs thrust, PD+I, battery sag, gust) —
-        # physics.apply_gravity_correction. (Pehle ad-hoc spring tha aur ye function kahin
-        # call hi nahi hota tha.) Band-clamp neeche safety net hai.
-        apply_gravity_correction(self, dt)
-
-        self.position += self.velocity * dt
+        self._move_with_6dof(dt, wind_force)
 
         if self.y < FLIGHT_HEIGHT_MIN:
             self.y = FLIGHT_HEIGHT_MIN
@@ -256,9 +275,6 @@ class Drone(Entity):
         elif self.z < -half:
             self.z = -half
             self.velocity.z = abs(self.velocity.z)
-
-        if self.velocity.length() > 0.01:
-            self.look_at(self.position + self.velocity)
 
         # estimated_position ab navigation.update_swarm_navigation() (Kalman filter) set karta hai.
 

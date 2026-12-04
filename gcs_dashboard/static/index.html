@@ -31,6 +31,17 @@
         <div id="fleet" class="fleet-list"></div>
       </section>
       <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">SELECTED AIRCRAFT</span><h2>Attitude</h2></div></div>
+        <label class="attitude-select" for="attitude-drone">Aircraft
+          <select id="attitude-drone" aria-label="Select aircraft for attitude indicator"></select>
+        </label>
+        <div id="attitude-indicator" role="img" aria-label="Artificial horizon">
+          <div id="horizon-scene"><div class="horizon-line"></div></div>
+          <div class="horizon-cross"></div>
+        </div>
+        <div id="attitude-readout" class="attitude-readout">ROLL 0° · PITCH 0° · YAW 0°</div>
+      </section>
+      <section class="panel">
         <div class="panel-heading"><div><span class="eyebrow">VISION</span><h2>Detection alerts</h2></div><span id="alert-count" class="badge">0</span></div>
         <div id="alerts" class="alerts"></div>
       </section>

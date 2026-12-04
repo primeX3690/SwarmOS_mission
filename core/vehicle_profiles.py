@@ -1,4 +1,4 @@
-"""Vehicle-specific horizontal flight constraints for the simulator."""
+"""Vehicle-specific flight constraints and rigid-body parameters."""
 
 import math
 from dataclasses import dataclass
@@ -16,17 +16,30 @@ class VehicleProfile:
     can_hover: bool
     holonomic: bool
     loiter_radius_factor: float
+    mass_kg: float = 1.5
+    inertia_tensor: tuple = ((0.03, 0.0, 0.0), (0.0, 0.05, 0.0), (0.0, 0.0, 0.04))
+    drag_coefficient: float = 0.08
+    stall_speed: float = 0.0
+    max_bank_rad: float = math.radians(55.0)
+    wing_area_m2: float = 0.0
+    max_lift_coefficient: float = 0.0
 
 
 _PROFILES = {
     'QUADCOPTER': VehicleProfile(
         'QUADCOPTER', 0.0, config.MAX_SPEED_FACTOR, 0.0, True, True, 0.0,
+        1.5, ((0.03, 0.0, 0.0), (0.0, 0.05, 0.0), (0.0, 0.0, 0.04)),
+        0.10, 0.0, math.radians(45.0), 0.0, 0.0,
     ),
     'FIXED_WING': VehicleProfile(
         'FIXED_WING', 0.65, 1.5, 0.75, False, False, 0.75,
+        3.2, ((0.12, 0.0, 0.0), (0.0, 0.18, 0.0), (0.0, 0.0, 0.24)),
+        0.035, config.DRONE_SPEED * 0.65, math.radians(50.0), 8.2, 1.5,
     ),
     'JET': VehicleProfile(
         'JET', 1.0, 2.25, 2.0, False, False, 2.0,
+        8.0, ((0.45, 0.0, 0.0), (0.0, 0.62, 0.0), (0.0, 0.0, 0.78)),
+        0.025, config.DRONE_SPEED, math.radians(60.0), 5.4, 1.5,
     ),
 }
 

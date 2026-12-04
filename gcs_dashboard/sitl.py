@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import os
 import time
 from urllib.request import Request, urlopen
@@ -20,6 +21,9 @@ def _post_telemetry(url, engine):
             'battery': float(drone.battery),
             'mode': mode,
             'state': drone.state,
+            'roll': math.degrees(float(getattr(drone, 'attitude', (0.0, 0.0, 0.0))[0])),
+            'pitch': math.degrees(float(getattr(drone, 'attitude', (0.0, 0.0, 0.0))[1])),
+            'yaw': math.degrees(float(getattr(drone, 'attitude', (0.0, 0.0, 0.0))[2])),
         })
     request = Request(
         url.rstrip('/') + '/api/telemetry/batch',

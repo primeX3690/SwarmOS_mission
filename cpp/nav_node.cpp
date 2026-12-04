@@ -85,5 +85,38 @@ inline Vec3 safety_velocity(const Vec3& position, const Vec3& preferred_velocity
   return limit(preferred_velocity + separation + obstacle, max_speed);
 }
 
+struct FlightCommand {
+  Vec3 velocity;
+  double bank_rad = 0.0;
+  double pitch_rad = 0.0;
+  double yaw_rad = 0.0;
+};
+
+// Couples the collision-safe 3D velocity command to coordinated aircraft attitude.
+inline FlightCommand safety_flight_command(
+    const Vec3& position, const Vec3& current_velocity, const Vec3& preferred_velocity,
+    const std::vector<Vec3>& uwb_peers, const std::vector<Obstacle>& point_cloud,
+    double max_speed, double dt, double max_bank_rad = 0.8726646259971648) {
+  if (dt <= 0.0 || max_bank_rad <= 0.0)
+    throw std::invalid_argument("dt and maximum bank must be positive");
+  const Vec3 command = safety_velocity(
+      position, preferred_velocity, uwb_peers, point_cloud, max_speed);
+  const double current_speed = std::hypot(current_velocity.x, current_velocity.z);
+  const double command_speed = std::hypot(command.x, command.z);
+  double bank = 0.0;
+  if (current_speed > 1e-6 && command_speed > 1e-6) {
+    const double current_heading = std::atan2(current_velocity.z, current_velocity.x);
+    const double target_heading = std::atan2(command.z, command.x);
+    const double heading_error = std::remainder(
+        target_heading - current_heading, 2.0 * std::acos(-1.0));
+    const double turn_rate = std::clamp(heading_error / dt, -1.2, 1.2);
+    bank = std::clamp(
+        std::atan2(command_speed * turn_rate, 9.80665), -max_bank_rad, max_bank_rad);
+  }
+  const double pitch = std::atan2(command.y, std::max(command_speed, 1e-6));
+  const double yaw = command_speed > 1e-6 ? std::atan2(command.z, command.x) : 0.0;
+  return {command, bank, pitch, yaw};
+}
+
 }  // namespace safety
 }  // namespace swarmos

@@ -87,9 +87,13 @@ def _telemetry(payload):
     try:
         x, z = float(payload['x']), float(payload['z'])
         battery = float(payload['battery'])
+        roll, pitch, yaw = (
+            float(payload.get(axis, 0.0)) for axis in ('roll', 'pitch', 'yaw')
+        )
     except (KeyError, TypeError, ValueError) as error:
-        raise HTTPException(status_code=400, detail='telemetry requires numeric x, z and battery') from error
-    if not all(map(lambda value: value == value and abs(value) != float('inf'), (x, z, battery))):
+        raise HTTPException(status_code=400, detail='telemetry requires numeric x, z, battery and attitude') from error
+    if not all(map(lambda value: value == value and abs(value) != float('inf'),
+                   (x, z, battery, roll, pitch, yaw))):
         raise HTTPException(status_code=400, detail='telemetry values must be finite')
     if not 0 <= battery <= 100:
         raise HTTPException(status_code=400, detail='battery must be between 0 and 100')
@@ -102,6 +106,9 @@ def _telemetry(payload):
         'x': x,
         'z': z,
         'battery': battery,
+        'roll': roll,
+        'pitch': pitch,
+        'yaw': yaw,
         'mode': mode,
         'timestamp': payload.get('timestamp') or time.time(),
     })
