@@ -70,6 +70,17 @@ from ops.ursina_bridge import OpsOverlay      # v3: mission-ops overlay (F1-F9),
 # App + window  (BUGFIX: Entity banane se PEHLE Ursina())
 # ------------------------------------------------
 app = Ursina(vsync=False)
+# ROOT CAUSE of the F5-F9 'screen jumps to corner / nothing shows' bug: Ursina's built-in HotReloader (development mode) owns
+# F5=reload code, F6=textures, F7=models, F8=shaders, F9=toggle hot-reload; it re-runs the script and shrinks/moves the window
+# ('set size to (768,432)', 'reloaded in:'). Our F1-F9 mission keys clash with it, so switch it off.
+try:
+    from ursina import application
+    _hr = getattr(application, 'hot_reloader', None)
+except ImportError:      # headless test stub
+    _hr = None
+if _hr is not None:
+    _hr.enabled = False
+    _hr.hotkeys = {}
 window.title = "SwarmOS — Collective vs Individual Intelligence"
 window.color = color.rgb32(10, 12, 20)
 window.fps_counter.enabled = True
@@ -81,7 +92,7 @@ ground = Entity(
     unlit=True,
 )
 
-EditorCamera()
+editor_cam = EditorCamera()
 camera.position = (0, 28, -18)
 camera.rotation_x = 55
 camera.fov = 80
@@ -148,8 +159,12 @@ dag_status = "VALID"
 # ------------------------------------------------
 mode_label = Text(text="MODE A — Collective Brain (Boids)", position=(-0.85, 0.45), scale=1.3, color=color.cyan)
 info_label = Text(
-    text="M=Mode 1-4=Formation O=Obstacle T=Flee Y=Surround K=Kill H=Heatmap L=Land J=Jammer U=JamType G=GNSS E=NavError",
+    text="M=Mode 1-4=Formation O=Obstacle T=Flee Y=Surround K=Kill H=Heatmap L=Land J=Jammer U=JamType G=GNSS E=NavError C=Camera P=14-point proof",
     position=(-0.85, 0.40), scale=0.7, color=color.white,
+)
+fkeys_label = Text(
+    text="F1=Launch mission  F2=GPS+Link cut  F3=Threat  F4=Kill/Hack  F5=RTH  F6=Battery  F7=Online/Offline/Auto  F8=Anomaly  F9=Next use-case  C=Camera  P=14-point proof",
+    position=(-0.85, -0.46), scale=0.7, color=color.yellow,
 )
 count_label = Text(text=f"Active Drones: {len(drones)}", position=(-0.85, 0.36), scale=0.8, color=color.light_gray)
 status_label = Text(text="Obstacle: OFF | Threat: OFF", position=(-0.85, 0.32), scale=0.8, color=color.orange)
@@ -159,6 +174,8 @@ security_label = Text(text="Compromised Units: 0", position=(-0.85, 0.20), scale
 rf_label = Text(text="RF: -", position=(-0.85, 0.16), scale=0.75, color=color.azure)
 nav_label = Text(text="NAV: -", position=(-0.85, 0.12), scale=0.75, color=color.yellow)
 ops_label = Text(text="", position=(-0.85, 0.06), scale=0.7, color=color.lime)     # v3 ops HUD (F1-F9)
+proof_label = Text(text="", position=(0.15, 0.34), scale=0.75, color=color.white, background=True)
+proof_label.enabled = False
 notification_label = Text(text="", position=(0, -0.3, 0), origin=(0, 0), scale=1.4, color=color.yellow, background=True)
 threat_alert = Text(text="", position=(-0.15, 0.48), scale=1.5, color=color.red, origin=(0, 0))
 
@@ -167,6 +184,22 @@ comm_mesh_entity = Entity(color=color.rgba(0, 1, 100 / 255, 0.47))
 comm_mesh_entity.enabled = False
 nav_ghost_entity = Entity(color=color.rgba(1, 1, 0, 0.8))   # true -> believed position lines ('E' key)
 nav_ghost_entity.enabled = False
+
+
+def _camera_follow(dt):
+    """Smoothly move the camera to ops.frame_request = (cx, cz, h): F1/F9/C keys frame the whole mission area
+    (before: fixed camera, so the swarm drifted into a screen corner)."""
+    req = ops.frame_request
+    if req is None:
+        return
+    cx, cz, h = req
+    k = min(1.0, dt * 4.0)
+    tgt_local = Vec3(0, h, -h * 0.64)
+    editor_cam.position = editor_cam.position + (Vec3(cx, 0, cz) - editor_cam.position) * k
+    camera.position = camera.position + (tgt_local - camera.position) * k
+    camera.rotation_x = camera.rotation_x + (55 - camera.rotation_x) * k
+    if (Vec3(cx, 0, cz) - editor_cam.position).length() < 0.05 and (tgt_local - camera.position).length() < 0.05:
+        ops.frame_request = None
 
 
 def show_notification(message):
@@ -298,6 +331,7 @@ def update():
 
     dt = min(time.dt, MAX_SIM_DT)     # frame-hitch pe physics/filters explode na karein
     sim_time += dt
+    _camera_follow(dt)
     wind.update(dt, WIND_CHANGE_INTERVAL)
     wind_force = wind.get_force()
 
@@ -455,10 +489,26 @@ def input(key):
     global obstacle_on, threat_state, heatmap_on, show_nav_ghosts
 
     if ops.key(key):                 # v3: F1-F9 mission-ops triggers
+        if proof_label.enabled:
+            proof_label.text = "\n".join(ops.proof_lines())
         return
 
     # BUGFIX: 'l' (landing) is list se hata diya — pehle landing dabate hi landing wale drones
     # turant reactivate ho jaate the (landing cancel).
+    if key == 'p':
+        proof_label.enabled = not proof_label.enabled
+        if proof_label.enabled:
+            proof_label.text = "\n".join(ops.proof_lines())
+        return
+
+    if key == 'c':
+        ops.request_frame()
+        show_notification("C - Camera re-framed on the arena")
+        return
+
+    if key in ('m', '1', '2', '3', '4', 'o', 't', 'y') and ops.active:
+        ops.stop()                   # manual Mode A/B + formation keys take over (before: they were silently ignored while ops ran)
+
     if key in ('m', '1', '2', '3', '4', 'o', 't', 'y', 'h', 'j', 'g'):
         reactivated_count = sum(1 for d in drones if d.reactivate())
         if reactivated_count > 0:
@@ -508,7 +558,9 @@ def input(key):
         show_notification("Y — Threat SURROUND Mode " + ("Activated" if threat_state == 'surround' else "Deactivated"))
         log_mission_event(f"THREAT_{threat_state.upper()}")
 
-    if key == 'k':
+    if key == 'k' and ops.engine is not None:
+        ops.kill_random()            # engine-aware kill (legacy path below destroyed the entity under a live engine -> crash)
+    elif key == 'k':
         if len(drones) > 1:
             victim = random.choice(drones)
             victim.dag.add_event('DRONE_LOST')
@@ -522,7 +574,7 @@ def input(key):
             destroy(victim)
             formation_offsets = []
             count_label.text = f"Active Drones: {len(drones)}"
-            show_notification("K — Drone Lost: DAG Data Merged to Swarm")
+            show_notification("K - Drone Lost: DAG Data Merged to Swarm")
 
     if key == 'h':
         heatmap_on = not heatmap_on

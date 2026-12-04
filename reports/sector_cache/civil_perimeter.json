@@ -1,0 +1,79 @@
+{
+ "plugin": "civil.perimeter",
+ "sector": "security",
+ "group": "civilian",
+ "title": "Shipyard / port / site perimeter patrol",
+ "kind": "corridor",
+ "frames": [
+  {
+   "frame": "small_quad",
+   "endurance_min": 12.3,
+   "range_km": 12.0,
+   "payload_max_kg": 0.8,
+   "endurance_at_max_payload_min": 9.1
+  },
+  {
+   "frame": "medium_hex",
+   "endurance_min": 20.0,
+   "range_km": 19.4,
+   "payload_max_kg": 3.0,
+   "endurance_at_max_payload_min": 11.5
+  }
+ ],
+ "tasks": [
+  8,
+  8
+ ],
+ "mission_ok": true,
+ "collisions": 0,
+ "min_sep_m": 3.8,
+ "planted": [
+  "intruder",
+  "gate_open",
+  "fire"
+ ],
+ "detected_kinds": [
+  "fire",
+  "gate_open",
+  "intruder"
+ ],
+ "alert_full": true,
+ "alert_sample": "ANOMALY DETECTED (gate_open) | Photo Captured [5b99ed6d77] | Location: (-60.1, 56.1) GPS: 26.761106,83.372596 Sent",
+ "evidence_delivered": 13,
+ "evidence_rejected": 0,
+ "battery_rotations": 1,
+ "max_nav_err_gps_cut_m": 0.91,
+ "drones_in_denied_nav": 9,
+ "forged_rejected": 2,
+ "killed": 2,
+ "orphan_tasks": 2,
+ "reassign_max_s": 0.7,
+ "mesh_links_mean": 29.7,
+ "ai_slot": "security_ai",
+ "thermal": true,
+ "sensor": "",
+ "requires": [
+  "camera_rgb",
+  "thermal"
+ ],
+ "optional": [
+  "rtk"
+ ],
+ "sim_seconds": 300.0,
+ "verdict": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true,
+  "12": true,
+  "13": true,
+  "14": true
+ }
+}

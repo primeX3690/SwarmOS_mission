@@ -1,0 +1,79 @@
+{
+ "plugin": "def.overwatch",
+ "sector": "convoy_security",
+ "group": "defence",
+ "title": "Convoy / asset overwatch",
+ "kind": "formation_patrol",
+ "frames": [
+  {
+   "frame": "small_quad",
+   "endurance_min": 12.3,
+   "range_km": 12.0,
+   "payload_max_kg": 0.8,
+   "endurance_at_max_payload_min": 9.1
+  },
+  {
+   "frame": "medium_hex",
+   "endurance_min": 20.0,
+   "range_km": 19.4,
+   "payload_max_kg": 3.0,
+   "endurance_at_max_payload_min": 11.5
+  }
+ ],
+ "tasks": [
+  0,
+  0
+ ],
+ "mission_ok": true,
+ "collisions": 0,
+ "min_sep_m": 3.83,
+ "planted": [
+  "ambush_indicator",
+  "obstruction",
+  "emitter"
+ ],
+ "detected_kinds": [
+  "ambush_indicator",
+  "emitter",
+  "obstruction"
+ ],
+ "alert_full": true,
+ "alert_sample": "ANOMALY DETECTED (ambush_indicator) | Photo Captured [c46f6f6ba7] | Location: (-125.1, 11.6) GPS: 26.760705,83.371942 Sent",
+ "evidence_delivered": 11,
+ "evidence_rejected": 0,
+ "battery_rotations": 0,
+ "max_nav_err_gps_cut_m": 5.16,
+ "drones_in_denied_nav": 8,
+ "forged_rejected": 2,
+ "killed": 2,
+ "orphan_tasks": 0,
+ "reassign_max_s": null,
+ "mesh_links_mean": 29.7,
+ "ai_slot": "convoy_security_ai",
+ "thermal": true,
+ "sensor": "",
+ "requires": [
+  "camera_eo"
+ ],
+ "optional": [
+  "thermal",
+  "rf_sensor"
+ ],
+ "sim_seconds": 300.0,
+ "verdict": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": null,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true,
+  "12": true,
+  "13": true,
+  "14": true
+ }
+}

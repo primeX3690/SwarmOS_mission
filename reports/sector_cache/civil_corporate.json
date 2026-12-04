@@ -1,0 +1,72 @@
+{
+ "plugin": "civil.corporate",
+ "sector": "corporate",
+ "group": "civilian",
+ "title": "Corporate campus / warehouse audit",
+ "kind": "area_coverage",
+ "frames": [
+  {
+   "frame": "small_quad",
+   "endurance_min": 12.3,
+   "range_km": 12.0,
+   "payload_max_kg": 0.8,
+   "endurance_at_max_payload_min": 9.1
+  }
+ ],
+ "tasks": [
+  8,
+  8
+ ],
+ "mission_ok": true,
+ "collisions": 0,
+ "min_sep_m": 3.66,
+ "planted": [
+  "asset_missing",
+  "safety_violation",
+  "solar_panel_fault"
+ ],
+ "detected_kinds": [
+  "asset_missing",
+  "safety_violation",
+  "solar_panel_fault"
+ ],
+ "alert_full": true,
+ "alert_sample": "ANOMALY DETECTED (solar_panel_fault) | Photo Captured [b9f4c28997] | Location: (-36.5, -24.1) GPS: 26.760382,83.372833 Sent",
+ "evidence_delivered": 11,
+ "evidence_rejected": 0,
+ "battery_rotations": 1,
+ "max_nav_err_gps_cut_m": 1.22,
+ "drones_in_denied_nav": 9,
+ "forged_rejected": 2,
+ "killed": 2,
+ "orphan_tasks": 3,
+ "reassign_max_s": 0.7,
+ "mesh_links_mean": 29.7,
+ "ai_slot": "corporate_ai",
+ "thermal": true,
+ "sensor": "",
+ "requires": [
+  "camera_rgb"
+ ],
+ "optional": [
+  "thermal",
+  "rfid_reader"
+ ],
+ "sim_seconds": 300.0,
+ "verdict": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true,
+  "12": true,
+  "13": true,
+  "14": true
+ }
+}

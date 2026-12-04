@@ -1,0 +1,1082 @@
+{
+ "generated": "2026-12-01 03:23",
+ "points": [
+  [
+   1,
+   "Endurance / range / payload"
+  ],
+  [
+   2,
+   "One-command autonomous mission + alert/photo/GPS"
+  ],
+  [
+   3,
+   "Live evidence to command centre (hash-verified)"
+  ],
+  [
+   4,
+   "Area split + automatic backup drone"
+  ],
+  [
+   5,
+   "Online / Offline / Auto"
+  ],
+  [
+   6,
+   "Sensors -> decisions (VIO/UWB when GPS gone)"
+  ],
+  [
+   7,
+   "GPS-denied + jam + spoof resistance"
+  ],
+  [
+   8,
+   "Detection AI (sector AI slot + CV)"
+  ],
+  [
+   9,
+   "Attrition: drones lost -> tasks re-owned in under 1 s"
+  ],
+  [
+   10,
+   "Infrastructure-less mesh"
+  ],
+  [
+   11,
+   "Demonstrator dashboard (recorded replay)"
+  ],
+  [
+   12,
+   "Target application mapped to plugin"
+  ],
+  [
+   13,
+   "Thermal / search-and-rescue capability"
+  ],
+  [
+   14,
+   "Hardware agnostic (nano -> 25 kg+)"
+  ]
+ ],
+ "rows": [
+  {
+   "plugin": "civil.agri",
+   "sector": "agri",
+   "group": "civilian",
+   "title": "Precision agriculture scouting",
+   "kind": "area_coverage",
+   "frames": [
+    {
+     "frame": "small_quad",
+     "endurance_min": 12.3,
+     "range_km": 12.0,
+     "payload_max_kg": 0.8,
+     "endurance_at_max_payload_min": 9.1
+    },
+    {
+     "frame": "vtol_wing",
+     "endurance_min": 133.8,
+     "range_km": 93.1,
+     "payload_max_kg": 1.0,
+     "endurance_at_max_payload_min": 114.1
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.66,
+   "planted": [
+    "pest",
+    "dry_patch",
+    "waterlogging"
+   ],
+   "detected_kinds": [
+    "dry_patch",
+    "pest",
+    "waterlogging"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (waterlogging) | Photo Captured [b9f4c28997] | Location: (-36.5, -24.1) GPS: 26.760382,83.372833 Sent",
+   "evidence_delivered": 11,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 1.22,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 3,
+   "reassign_max_s": 0.7,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "agri_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "camera_ms"
+   ],
+   "optional": [
+    "rtk",
+    "thermal"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "civil.building_inspection",
+   "sector": "building_inspection",
+   "group": "civilian",
+   "title": "Building facade & roof inspection",
+   "kind": "corridor",
+   "frames": [
+    {
+     "frame": "small_quad",
+     "endurance_min": 12.3,
+     "range_km": 12.0,
+     "payload_max_kg": 0.8,
+     "endurance_at_max_payload_min": 9.1
+    },
+    {
+     "frame": "medium_hex",
+     "endurance_min": 20.0,
+     "range_km": 19.4,
+     "payload_max_kg": 3.0,
+     "endurance_at_max_payload_min": 11.5
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.13,
+   "planted": [
+    "crack",
+    "water_seepage",
+    "roof_damage"
+   ],
+   "detected_kinds": [
+    "crack",
+    "roof_damage",
+    "water_seepage"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (crack) | Photo Captured [e1e6d1088d] | Location: (-12.6, -19.1) GPS: 26.760428,83.373073 Sent",
+   "evidence_delivered": 17,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 0.39,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 2,
+   "reassign_max_s": 0.6,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "building_inspection_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "camera_rgb"
+   ],
+   "optional": [
+    "thermal",
+    "lidar",
+    "rtk"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "civil.corporate",
+   "sector": "corporate",
+   "group": "civilian",
+   "title": "Corporate campus / warehouse audit",
+   "kind": "area_coverage",
+   "frames": [
+    {
+     "frame": "small_quad",
+     "endurance_min": 12.3,
+     "range_km": 12.0,
+     "payload_max_kg": 0.8,
+     "endurance_at_max_payload_min": 9.1
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.66,
+   "planted": [
+    "asset_missing",
+    "safety_violation",
+    "solar_panel_fault"
+   ],
+   "detected_kinds": [
+    "asset_missing",
+    "safety_violation",
+    "solar_panel_fault"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (solar_panel_fault) | Photo Captured [b9f4c28997] | Location: (-36.5, -24.1) GPS: 26.760382,83.372833 Sent",
+   "evidence_delivered": 11,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 1.22,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 3,
+   "reassign_max_s": 0.7,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "corporate_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "camera_rgb"
+   ],
+   "optional": [
+    "thermal",
+    "rfid_reader"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "civil.delivery",
+   "sector": "delivery",
+   "group": "civilian",
+   "title": "Parcel / medical delivery",
+   "kind": "corridor",
+   "frames": [
+    {
+     "frame": "medium_hex",
+     "endurance_min": 20.0,
+     "range_km": 19.4,
+     "payload_max_kg": 3.0,
+     "endurance_at_max_payload_min": 11.5
+    },
+    {
+     "frame": "vtol_wing",
+     "endurance_min": 133.8,
+     "range_km": 93.1,
+     "payload_max_kg": 1.0,
+     "endurance_at_max_payload_min": 114.1
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.03,
+   "planted": [
+    "drop_zone_blocked",
+    "person_in_zone",
+    "weather_abort"
+   ],
+   "detected_kinds": [
+    "drop_zone_blocked",
+    "person_in_zone",
+    "weather_abort"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (weather_abort) | Photo Captured [fda3eb5e53] | Location: (13.2, 6.8) GPS: 26.760661,83.373333 Sent",
+   "evidence_delivered": 25,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 0.25,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 0,
+   "orphan_tasks": 0,
+   "reassign_max_s": null,
+   "mesh_links_mean": 45.0,
+   "ai_slot": "delivery_ai",
+   "thermal": false,
+   "sensor": "",
+   "requires": [
+    "camera_rgb",
+    "payload_bay"
+   ],
+   "optional": [
+    "rtk",
+    "parachute"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": false,
+    "14": true
+   }
+  },
+  {
+   "plugin": "civil.government",
+   "sector": "government",
+   "group": "civilian",
+   "title": "Municipal / government area survey",
+   "kind": "area_coverage",
+   "frames": [
+    {
+     "frame": "small_quad",
+     "endurance_min": 12.3,
+     "range_km": 12.0,
+     "payload_max_kg": 0.8,
+     "endurance_at_max_payload_min": 9.1
+    },
+    {
+     "frame": "vtol_wing",
+     "endurance_min": 133.8,
+     "range_km": 93.1,
+     "payload_max_kg": 1.0,
+     "endurance_at_max_payload_min": 114.1
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.66,
+   "planted": [
+    "encroachment",
+    "illegal_construction",
+    "road_damage"
+   ],
+   "detected_kinds": [
+    "encroachment",
+    "illegal_construction",
+    "road_damage"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (road_damage) | Photo Captured [b9f4c28997] | Location: (-36.5, -24.1) GPS: 26.760382,83.372833 Sent",
+   "evidence_delivered": 11,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 1.22,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 3,
+   "reassign_max_s": 0.7,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "government_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "camera_rgb"
+   ],
+   "optional": [
+    "thermal",
+    "rtk",
+    "lidar"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "civil.mining",
+   "sector": "mining",
+   "group": "civilian",
+   "title": "Mining survey & safety monitoring",
+   "kind": "area_coverage",
+   "frames": [
+    {
+     "frame": "medium_hex",
+     "endurance_min": 20.0,
+     "range_km": 19.4,
+     "payload_max_kg": 3.0,
+     "endurance_at_max_payload_min": 11.5
+    },
+    {
+     "frame": "heavy_lift",
+     "endurance_min": 39.5,
+     "range_km": 41.2,
+     "payload_max_kg": 50.0,
+     "endurance_at_max_payload_min": 14.0
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.86,
+   "planted": [
+    "gas_leak",
+    "slope_instability",
+    "stockpile_deviation"
+   ],
+   "detected_kinds": [
+    "gas_leak",
+    "slope_instability",
+    "stockpile_deviation"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (stockpile_deviation) | Photo Captured [b9f4c28997] | Location: (-36.5, -24.1) GPS: 26.760382,83.372833 Sent",
+   "evidence_delivered": 13,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 2.38,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 3,
+   "reassign_max_s": 0.7,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "mining_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "lidar",
+    "gas_sensor"
+   ],
+   "optional": [
+    "thermal",
+    "rtk"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "civil.railway",
+   "sector": "railway",
+   "group": "civilian",
+   "title": "Railway autonomous track patrol",
+   "kind": "corridor",
+   "frames": [
+    {
+     "frame": "vtol_wing",
+     "endurance_min": 133.8,
+     "range_km": 93.1,
+     "payload_max_kg": 1.0,
+     "endurance_at_max_payload_min": 114.1
+    },
+    {
+     "frame": "medium_hex",
+     "endurance_min": 20.0,
+     "range_km": 19.4,
+     "payload_max_kg": 3.0,
+     "endurance_at_max_payload_min": 11.5
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.19,
+   "planted": [
+    "track_obstruction",
+    "trespasser",
+    "rail_defect"
+   ],
+   "detected_kinds": [
+    "rail_defect",
+    "track_obstruction",
+    "trespasser"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (trespasser) | Photo Captured [3b062d21b0] | Location: (77.6, 19.7) GPS: 26.760778,83.373980 Sent",
+   "evidence_delivered": 13,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 0.91,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 2,
+   "reassign_max_s": 0.7,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "railway_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "camera_rgb",
+    "thermal"
+   ],
+   "optional": [
+    "lidar",
+    "rtk"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "civil.sar",
+   "sector": "rescue",
+   "group": "civilian",
+   "title": "Search & rescue sweep",
+   "kind": "area_coverage",
+   "frames": [
+    {
+     "frame": "small_quad",
+     "endurance_min": 12.3,
+     "range_km": 12.0,
+     "payload_max_kg": 0.8,
+     "endurance_at_max_payload_min": 9.1
+    },
+    {
+     "frame": "medium_hex",
+     "endurance_min": 20.0,
+     "range_km": 19.4,
+     "payload_max_kg": 3.0,
+     "endurance_at_max_payload_min": 11.5
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.86,
+   "planted": [
+    "survivor",
+    "heat_signature",
+    "vehicle"
+   ],
+   "detected_kinds": [
+    "heat_signature",
+    "survivor",
+    "vehicle"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (vehicle) | Photo Captured [b9f4c28997] | Location: (-36.5, -24.1) GPS: 26.760382,83.372833 Sent",
+   "evidence_delivered": 12,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 1.21,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 3,
+   "reassign_max_s": 0.7,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "rescue_ai",
+   "thermal": true,
+   "sensor": "thermal",
+   "requires": [
+    "thermal"
+   ],
+   "optional": [
+    "loudspeaker",
+    "drop_kit"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "civil.perimeter",
+   "sector": "security",
+   "group": "civilian",
+   "title": "Shipyard / port / site perimeter patrol",
+   "kind": "corridor",
+   "frames": [
+    {
+     "frame": "small_quad",
+     "endurance_min": 12.3,
+     "range_km": 12.0,
+     "payload_max_kg": 0.8,
+     "endurance_at_max_payload_min": 9.1
+    },
+    {
+     "frame": "medium_hex",
+     "endurance_min": 20.0,
+     "range_km": 19.4,
+     "payload_max_kg": 3.0,
+     "endurance_at_max_payload_min": 11.5
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.8,
+   "planted": [
+    "intruder",
+    "gate_open",
+    "fire"
+   ],
+   "detected_kinds": [
+    "fire",
+    "gate_open",
+    "intruder"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (gate_open) | Photo Captured [5b99ed6d77] | Location: (-60.1, 56.1) GPS: 26.761106,83.372596 Sent",
+   "evidence_delivered": 13,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 0.91,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 2,
+   "reassign_max_s": 0.7,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "security_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "camera_rgb",
+    "thermal"
+   ],
+   "optional": [
+    "rtk"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "civil.linear_patrol",
+   "sector": "utilities",
+   "group": "civilian",
+   "title": "Power-line / pipeline patrol (utilities)",
+   "kind": "corridor",
+   "frames": [
+    {
+     "frame": "vtol_wing",
+     "endurance_min": 133.8,
+     "range_km": 93.1,
+     "payload_max_kg": 1.0,
+     "endurance_at_max_payload_min": 114.1
+    },
+    {
+     "frame": "medium_hex",
+     "endurance_min": 20.0,
+     "range_km": 19.4,
+     "payload_max_kg": 3.0,
+     "endurance_at_max_payload_min": 11.5
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 2.94,
+   "planted": [
+    "intruder",
+    "hot_spot",
+    "vegetation_encroachment"
+   ],
+   "detected_kinds": [
+    "hot_spot",
+    "intruder",
+    "vegetation_encroachment"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (hot_spot) | Photo Captured [74f3a94206] | Location: (47.1, -1.0) GPS: 26.760591,83.373674 Sent",
+   "evidence_delivered": 13,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 0.61,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 2,
+   "reassign_max_s": 0.7,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "utilities_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "camera_rgb"
+   ],
+   "optional": [
+    "thermal",
+    "lidar"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "def.overwatch",
+   "sector": "convoy_security",
+   "group": "defence",
+   "title": "Convoy / asset overwatch",
+   "kind": "formation_patrol",
+   "frames": [
+    {
+     "frame": "small_quad",
+     "endurance_min": 12.3,
+     "range_km": 12.0,
+     "payload_max_kg": 0.8,
+     "endurance_at_max_payload_min": 9.1
+    },
+    {
+     "frame": "medium_hex",
+     "endurance_min": 20.0,
+     "range_km": 19.4,
+     "payload_max_kg": 3.0,
+     "endurance_at_max_payload_min": 11.5
+    }
+   ],
+   "tasks": [
+    0,
+    0
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.83,
+   "planted": [
+    "ambush_indicator",
+    "obstruction",
+    "emitter"
+   ],
+   "detected_kinds": [
+    "ambush_indicator",
+    "emitter",
+    "obstruction"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (ambush_indicator) | Photo Captured [c46f6f6ba7] | Location: (-125.1, 11.6) GPS: 26.760705,83.371942 Sent",
+   "evidence_delivered": 11,
+   "evidence_rejected": 0,
+   "battery_rotations": 0,
+   "max_nav_err_gps_cut_m": 5.16,
+   "drones_in_denied_nav": 8,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 0,
+   "reassign_max_s": null,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "convoy_security_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "camera_eo"
+   ],
+   "optional": [
+    "thermal",
+    "rf_sensor"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": null,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "def.contain_track",
+   "sector": "surveillance",
+   "group": "defence",
+   "title": "Threat track & contain (non-kinetic)",
+   "kind": "area_coverage",
+   "frames": [
+    {
+     "frame": "small_quad",
+     "endurance_min": 12.3,
+     "range_km": 12.0,
+     "payload_max_kg": 0.8,
+     "endurance_at_max_payload_min": 9.1
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.86,
+   "planted": [
+    "hostile_uav",
+    "vehicle",
+    "personnel"
+   ],
+   "detected_kinds": [
+    "hostile_uav",
+    "personnel",
+    "vehicle"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (personnel) | Photo Captured [b9f4c28997] | Location: (-36.5, -24.1) GPS: 26.760382,83.372833 Sent",
+   "evidence_delivered": 12,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 1.21,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 3,
+   "reassign_max_s": 0.7,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "surveillance_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "camera_eo",
+    "thermal"
+   ],
+   "optional": [
+    "rf_sensor"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  },
+  {
+   "plugin": "def.recon",
+   "sector": "surveillance",
+   "group": "defence",
+   "title": "ISR area reconnaissance",
+   "kind": "area_coverage",
+   "frames": [
+    {
+     "frame": "small_quad",
+     "endurance_min": 12.3,
+     "range_km": 12.0,
+     "payload_max_kg": 0.8,
+     "endurance_at_max_payload_min": 9.1
+    },
+    {
+     "frame": "vtol_wing",
+     "endurance_min": 133.8,
+     "range_km": 93.1,
+     "payload_max_kg": 1.0,
+     "endurance_at_max_payload_min": 114.1
+    }
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "mission_ok": true,
+   "collisions": 0,
+   "min_sep_m": 3.66,
+   "planted": [
+    "vehicle",
+    "personnel",
+    "emitter"
+   ],
+   "detected_kinds": [
+    "emitter",
+    "personnel",
+    "vehicle"
+   ],
+   "alert_full": true,
+   "alert_sample": "ANOMALY DETECTED (emitter) | Photo Captured [b9f4c28997] | Location: (-36.5, -24.1) GPS: 26.760382,83.372833 Sent",
+   "evidence_delivered": 11,
+   "evidence_rejected": 0,
+   "battery_rotations": 1,
+   "max_nav_err_gps_cut_m": 1.22,
+   "drones_in_denied_nav": 9,
+   "forged_rejected": 2,
+   "killed": 2,
+   "orphan_tasks": 3,
+   "reassign_max_s": 0.7,
+   "mesh_links_mean": 29.7,
+   "ai_slot": "surveillance_ai",
+   "thermal": true,
+   "sensor": "",
+   "requires": [
+    "camera_eo",
+    "thermal"
+   ],
+   "optional": [
+    "rf_sensor",
+    "rtk"
+   ],
+   "sim_seconds": 300.0,
+   "verdict": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+   }
+  }
+ ]
+}

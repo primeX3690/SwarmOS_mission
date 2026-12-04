@@ -17,6 +17,10 @@ HUD (left-bottom): Profile/Alt, Ground vs Mesh link, GPS/Nav source, Online/Offl
 import random
 
 from ursina import Vec3
+try:
+    from ursina import Entity, Mesh, color
+except ImportError:            # headless test stub: no visuals
+    Entity = Mesh = color = None
 
 import config
 import plugins
@@ -41,6 +45,8 @@ class OpsOverlay:
         self._mission = None          # active mission dict (geometry for F8)
         self._anom_i = 0              # F8 press counter -> cycles the sector's anomaly kinds
         self._modes = ['AUTO', 'OFFLINE', 'ONLINE']
+        self.frame_request = None     # (cx, cz, height) -> main.py smoothly moves the camera there
+        self._zone = None             # F9 preview outline entity (use-case footprint on the ground)
 
     # -- helpers -----------------------------------------------------------------
     def _ensure(self):
@@ -55,41 +61,130 @@ class OpsOverlay:
     def current_plugin(self):
         return self.use_cases[self.uc_index % len(self.use_cases)] if self.use_cases else None
 
+
+    def _half(self):
+        return config.GROUND_SIZE * 0.4 if hasattr(config, 'GROUND_SIZE') else 16
+
+    def _geometry(self, spec):
+        """(x, z) outline of this use-case's mission area/corridor (same geometry F1 uploads)."""
+        half = self._half()
+        mod = getattr(spec.mission, '__module__', '')
+        if mod.endswith(('linear_patrol', 'perimeter')):
+            if spec.id.endswith('perimeter'):
+                return [(-half, -half), (half, -half), (half, half), (-half, half), (-half, -half)]
+            return [(-half, -half * 0.5), (0, half * 0.5), (half, -half * 0.5)]
+        return [(-half, -half), (half, -half), (half, half), (-half, half), (-half, -half)]
+
+    def _show_zone(self, spec):
+        """Draw the selected use-case footprint on the ground (so F9 visibly changes something)."""
+        if Entity is None:
+            return
+        pts = self._geometry(spec)
+        verts = [Vec3(x, 0.15, z) for x, z in pts]
+        if self._zone is None:
+            self._zone = Entity(color=color.rgba(1, 0.85, 0.1, 0.9))
+        self._zone.model = Mesh(vertices=verts, mode='line', thickness=4)
+        self._zone.enabled = True
+
+    def proof_lines(self):
+        """14-point proof for the CURRENT use-case/sector (measured by tools/sector_matrix.py, cached in reports/sector_matrix.json)."""
+        import json
+        import os
+        pid = self.current_plugin()
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'reports', 'sector_matrix.json')
+        if pid is None:
+            return ["14-POINT PROOF - no plugin in this build"]
+        if not os.path.exists(path):
+            return ["14-POINT PROOF - run:  python tools/sector_matrix.py   (creates reports/sector_matrix.json)"]
+        try:
+            data = json.load(open(path, encoding='utf-8'))
+            row = next(r for r in data['rows'] if r['plugin'] == pid)
+        except Exception:
+            return [f"14-POINT PROOF - no cached row for {pid}: python tools/sector_matrix.py --plugin {pid}"]
+        names = dict(data['points'])
+        out = [f"14-POINT PROOF  |  {row['group'].upper()} / {row['title']}  (P = close)"]
+        for n in range(1, 15):
+            v = row['verdict'].get(str(n))
+            tag = 'n/a ' if v is None or (n == 13 and not v) else ('PASS' if v else 'FAIL')
+            out.append(f"{n:>2}. [{tag}] " + str(names.get(n, names.get(str(n), ''))).replace('<', 'under ').replace('>', ''))
+        if self.engine is not None:
+            done, tot = self.engine.tasks_progress()
+            out.append(f"live now: tasks {done}/{tot}, mode {self.engine.online_mode}, GPS {'OFF' if self.engine.cut_gps_all else 'ON'}")
+        return out
+
+    def request_frame(self):
+        """Ask main.py to frame the whole arena (mission area + altitude) in the camera."""
+        h = self._half()
+        self.frame_request = (0.0, h * 0.15, h * 2.9)
+
+    def stop(self):
+        """Hand control back to manual Mode A/B + formation keys (M, 1-4 ...). F1 resumes ops."""
+        if self.active:
+            self.active = False
+            self.notify("Mission ops paused - manual mode (F1 = resume mission)")
+
+    def kill_random(self):
+        """K key when ops engine exists: kill through the engine so agents/auctions stay consistent."""
+        eng = self._ensure()
+        fl = [d for d in self.drones if d.state == 'flying' and not d.compromised]
+        if len(fl) < 2:
+            return False
+        v = random.choice(fl)
+        eng.kill(v.id)
+        if self.on_kill:
+            self.on_kill(v)
+        self.notify(f"K - Drone D{v.id} lost: peers re-auction its task, DAG data merged")
+        return True
+
+    def _launch(self, eng):
+        pid = self.current_plugin()
+        if pid is None:
+            self.notify("F1 - no plugin available in this build")
+            return False
+        for d in self.drones:
+            d.reactivate()
+        n = len([d for d in self.drones if d.state != 'destroyed'])
+        spec = plugins.get(pid, self.profile)
+        if spec.configure:
+            spec.configure(eng)
+        half = self._half()
+        if spec.mission.__module__.endswith(('linear_patrol', 'perimeter')):
+            mission = spec.mission(n_drones=n, polyline=tuple(self._geometry(spec)))
+        else:
+            mission = spec.mission(rect=(-half, -half, half, half), n_drones=n, swath=eng.cfg.swath)
+        self._mission, self._anom_i = mission, 0
+        eng.mission_done_logged = False
+        self.active = True
+        self._show_zone(spec)
+        self.request_frame()
+        ok = eng.upload_mission(dict(mission))
+        self.notify(f"F1 - Mission uploaded: {spec.title}" if ok else
+                    "F1 - Ground link JAMMED: upload refused (press F2 to restore link, then F1)")
+        self.log_event(f"OPS_MISSION_{pid}")
+        return True
+
     # -- keys ---------------------------------------------------------------------
     def key(self, k):
         if k not in ('f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9'):
             return False
         if k == 'f9':
             if not self.use_cases:
-                self.notify("F9 — no plugins in this build")
+                self.notify("F9 - no plugins in this build")
                 return True
             self.uc_index += 1
             s = plugins.get(self.current_plugin(), self.profile)
-            self.notify(f"F9 — Use-case: {s.title}  [{s.group}]  (press F1 to launch)")
+            self._show_zone(s)
+            self.request_frame()
+            self.notify(f"F9 - Use-case {self.uc_index % len(self.use_cases) + 1}/{len(self.use_cases)}: {s.title}  [{s.group}/{s.sector}]  - F1 = launch")
             return True
         eng = self._ensure()
-        if k == 'f1':
-            pid = self.current_plugin()
-            if pid is None:
-                self.notify("F1 — no plugin available in this build")
+        if k not in ('f1', 'f5') and not self.active:
+            # F2-F8 before any mission: auto-launch the selected use-case first, otherwise the engine never ticks
+            if not self._launch(eng):
                 return True
-            for d in self.drones:
-                d.reactivate()
-            n = len([d for d in self.drones if d.state != 'destroyed'])
-            spec = plugins.get(pid, self.profile)
-            if spec.configure:
-                spec.configure(eng)
-            half = config.GROUND_SIZE * 0.4 if hasattr(config, 'GROUND_SIZE') else 16
-            if spec.mission.__module__.endswith(('linear_patrol', 'perimeter')):
-                mission = spec.mission(n_drones=n, polyline=((-half, -half), (half, -half), (half, half), (-half, half), (-half, -half)) if spec.id.endswith('perimeter') else ((-half, -half * 0.5), (0, half * 0.5), (half, -half * 0.5)))
-            else:
-                mission = spec.mission(rect=(-half, -half, half, half), n_drones=n, swath=eng.cfg.swath)
-            self._mission, self._anom_i = mission, 0
-            eng.mission_done_logged = False
-            self.active = True
-            ok = eng.upload_mission(dict(mission))
-            self.notify(f"F1 — Mission uploaded: {spec.title}" if ok else "F1 — upload FAILED: ground link jammed")
-            self.log_event(f"OPS_MISSION_{pid}")
+            self.notify(f"Auto-started mission ({self.current_plugin()}) so {k.upper()} has something to act on")
+        if k == 'f1':
+            self._launch(eng)
         elif k == 'f2':
             cut = eng.ground_link_up or not eng.cut_gps_all
             eng.cut_ground_link(cut); eng.cut_gps(cut); eng.uplink_up = not cut
@@ -107,14 +202,14 @@ class OpsOverlay:
         elif k == 'f4':
             fl = [d for d in self.drones if d.state == 'flying' and not d.compromised]
             if len(fl) < 3:
-                self.notify("F4 — need >= 3 flying drones")
+                self.notify("F4 - need at least 3 flying drones")
                 return True
             v = random.choice(fl)
             if not self._kill_toggle:
                 eng.kill(v.id)
                 if self.on_kill:
                     self.on_kill(v)
-                self.notify(f"F4 — Drone D{v.id} KILLED: peers detect < 1 s, task re-auctioned")
+                self.notify(f"F4 — Drone D{v.id} KILLED: peers detect in under 1 s, task re-auctioned")
             else:
                 eng.hack(v.id, offset=(15.0, 0.0))
                 self.notify(f"F4 — Drone D{v.id} HACKED (valid key, lying): reputation -> quorum -> key revocation")

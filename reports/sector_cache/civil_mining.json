@@ -1,0 +1,80 @@
+{
+ "plugin": "civil.mining",
+ "sector": "mining",
+ "group": "civilian",
+ "title": "Mining survey & safety monitoring",
+ "kind": "area_coverage",
+ "frames": [
+  {
+   "frame": "medium_hex",
+   "endurance_min": 20.0,
+   "range_km": 19.4,
+   "payload_max_kg": 3.0,
+   "endurance_at_max_payload_min": 11.5
+  },
+  {
+   "frame": "heavy_lift",
+   "endurance_min": 39.5,
+   "range_km": 41.2,
+   "payload_max_kg": 50.0,
+   "endurance_at_max_payload_min": 14.0
+  }
+ ],
+ "tasks": [
+  8,
+  8
+ ],
+ "mission_ok": true,
+ "collisions": 0,
+ "min_sep_m": 3.86,
+ "planted": [
+  "gas_leak",
+  "slope_instability",
+  "stockpile_deviation"
+ ],
+ "detected_kinds": [
+  "gas_leak",
+  "slope_instability",
+  "stockpile_deviation"
+ ],
+ "alert_full": true,
+ "alert_sample": "ANOMALY DETECTED (stockpile_deviation) | Photo Captured [b9f4c28997] | Location: (-36.5, -24.1) GPS: 26.760382,83.372833 Sent",
+ "evidence_delivered": 13,
+ "evidence_rejected": 0,
+ "battery_rotations": 1,
+ "max_nav_err_gps_cut_m": 2.38,
+ "drones_in_denied_nav": 9,
+ "forged_rejected": 2,
+ "killed": 2,
+ "orphan_tasks": 3,
+ "reassign_max_s": 0.7,
+ "mesh_links_mean": 29.7,
+ "ai_slot": "mining_ai",
+ "thermal": true,
+ "sensor": "",
+ "requires": [
+  "lidar",
+  "gas_sensor"
+ ],
+ "optional": [
+  "thermal",
+  "rtk"
+ ],
+ "sim_seconds": 300.0,
+ "verdict": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true,
+  "12": true,
+  "13": true,
+  "14": true
+ }
+}

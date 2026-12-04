@@ -1,0 +1,80 @@
+{
+ "plugin": "civil.delivery",
+ "sector": "delivery",
+ "group": "civilian",
+ "title": "Parcel / medical delivery",
+ "kind": "corridor",
+ "frames": [
+  {
+   "frame": "medium_hex",
+   "endurance_min": 20.0,
+   "range_km": 19.4,
+   "payload_max_kg": 3.0,
+   "endurance_at_max_payload_min": 11.5
+  },
+  {
+   "frame": "vtol_wing",
+   "endurance_min": 133.8,
+   "range_km": 93.1,
+   "payload_max_kg": 1.0,
+   "endurance_at_max_payload_min": 114.1
+  }
+ ],
+ "tasks": [
+  8,
+  8
+ ],
+ "mission_ok": true,
+ "collisions": 0,
+ "min_sep_m": 3.03,
+ "planted": [
+  "drop_zone_blocked",
+  "person_in_zone",
+  "weather_abort"
+ ],
+ "detected_kinds": [
+  "drop_zone_blocked",
+  "person_in_zone",
+  "weather_abort"
+ ],
+ "alert_full": true,
+ "alert_sample": "ANOMALY DETECTED (weather_abort) | Photo Captured [fda3eb5e53] | Location: (13.2, 6.8) GPS: 26.760661,83.373333 Sent",
+ "evidence_delivered": 25,
+ "evidence_rejected": 0,
+ "battery_rotations": 1,
+ "max_nav_err_gps_cut_m": 0.25,
+ "drones_in_denied_nav": 9,
+ "forged_rejected": 2,
+ "killed": 0,
+ "orphan_tasks": 0,
+ "reassign_max_s": null,
+ "mesh_links_mean": 45.0,
+ "ai_slot": "delivery_ai",
+ "thermal": false,
+ "sensor": "",
+ "requires": [
+  "camera_rgb",
+  "payload_bay"
+ ],
+ "optional": [
+  "rtk",
+  "parachute"
+ ],
+ "sim_seconds": 300.0,
+ "verdict": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true,
+  "9": true,
+  "10": true,
+  "11": true,
+  "12": true,
+  "13": false,
+  "14": true
+ }
+}
