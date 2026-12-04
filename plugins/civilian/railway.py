@@ -13,5 +13,9 @@ register(PluginSpec(
     summary='Track centre-line split by chainage across drones; out-and-back patrol; obstruction/trespass alerts carry photo + chainage to the control room.',
     mission=mission, requires=('camera_rgb', 'thermal'), optional=('lidar', 'rtk'), frames=('vtol_wing', 'medium_hex'),
     anomaly_kinds=('track_obstruction', 'trespasser', 'rail_defect', 'vegetation_encroachment', 'hot_axle', 'cabinet_open'), max_alt_m=120.0,
-    extra={'ai_slot': 'railway_ai'},
+    extra={
+        'ai_slot': 'railway_ai',
+        'actions': ('Track-zone split', 'Rail / fastener inspection', 'Battery relay'),
+        'detection_classes': ('track_obstruction', 'crack', 'fastener', 'vegetation'),
+    },
     notes='Fixed-wing VTOL for long corridors. Custom AI slot railway_ai (rail-defect / obstruction classifier). Tunnels = GNSS-denied -> VIO + trackside UWB anchors.'))

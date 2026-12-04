@@ -60,13 +60,41 @@ def test_no_gps_fix_type_is_denied_mode():
 
 # ------------------------------------------------------------------ C++ navigator
 def _build_cpp():
-    if not shutil.which('g++'):
+    compiler = shutil.which('g++')
+    if not compiler:
         return None
-    r = subprocess.run(['make', '-C', os.path.join(ROOT, 'cpp'), '-s'], capture_output=True, text=True)
-    return None if r.returncode else os.path.join(ROOT, 'cpp')
+    cpp_dir = os.path.abspath(os.path.join(ROOT, 'cpp'))
+    make = shutil.which('make')
+    if make:
+        r = subprocess.run([make, '-C', cpp_dir, '-s'], capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError(f"C++ navigator build failed:\n{r.stdout}\n{r.stderr}")
+        return cpp_dir
+
+    suffix = '.exe' if os.name == 'nt' else ''
+    flags = ['-O2', '-std=c++17', '-Wall', '-Wextra']
+    if os.name == 'nt':
+        flags.append('-static')
+    source = os.path.join(cpp_dir, 'nav_node_main.cpp')
+    targets = (
+        ('nav_node', None),
+        ('nav_node_civilian', 'SWARMOS_MODE_CIVILIAN'),
+        ('nav_node_defence', 'SWARMOS_MODE_DEFENCE'),
+    )
+    for target, mode in targets:
+        cmd = [compiler, *flags]
+        if mode:
+            cmd.append(f'-D{mode}')
+        cmd.extend([source, '-o', os.path.join(cpp_dir, target + suffix)])
+        r = subprocess.run(cmd, cwd=cpp_dir, capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError(f"C++ navigator build failed:\n{r.stdout}\n{r.stderr}")
+    return cpp_dir
 
 
 def _drive(binary, script):
+    if os.name == 'nt' and not binary.lower().endswith('.exe') and os.path.exists(binary + '.exe'):
+        binary += '.exe'
     r = subprocess.run([binary, '0', '0'], input=script + 'Q\n', capture_output=True, text=True, timeout=30)
     return r.stdout.strip().split('\n')
 

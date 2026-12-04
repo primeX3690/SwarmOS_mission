@@ -16,5 +16,9 @@ register(PluginSpec(
     summary='Pit/stockpile LiDAR survey, methane/dust sensing, slope-movement flags. Customer-trained AI loads as a signed model package.',
     mission=mission, requires=('lidar', 'gas_sensor'), optional=('thermal', 'rtk'), frames=('medium_hex', 'heavy_lift'),
     anomaly_kinds=('gas_leak', 'slope_instability', 'stockpile_deviation', 'equipment_fault'), max_alt_m=120.0,
-    extra={'ai_slot': 'mining_ai'},
+    extra={
+        'ai_slot': 'mining_ai',
+        'actions': ('Survey-zone split', 'Slope / stockpile scan', 'Battery relay'),
+        'detection_classes': ('slope_change', 'stockpile', 'gas_leak', 'vehicle'),
+    },
     notes='GNSS is poor in deep open-pit => run nav_modes DENIED/VIO + UWB anchors at pit rim; plan for dust on optics.'))

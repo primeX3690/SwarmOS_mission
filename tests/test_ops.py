@@ -29,6 +29,18 @@ def test_forged_mission_rejected_signed_mission_adopted():
     assert all(ag.mission is not None for ag in eng.agents.values())
 
 
+def test_takeoff_finishes_when_vector_rounding_is_below_target_altitude():
+    from ops.headless import OpsDrone
+
+    drone = OpsDrone(3, 0.0, 0.0, takeoff_window=0.0)
+    drone.state = 'takeoff'
+    drone.target_flight_height = 39.336462
+    drone.position.y = drone.target_flight_height - 0.3
+    for _ in range(3):
+        drone.move(0.1)
+    assert drone.state == 'flying'
+
+
 def test_area_split_is_disjoint_complete_and_collision_free():
     eng, ds = _mk()
     _upload(eng); run(eng, 30)

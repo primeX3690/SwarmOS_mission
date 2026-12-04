@@ -1,7 +1,10 @@
 """Defence plugins (Mode A): recon, overwatch formation, non-kinetic track & contain."""
 import math, os, sys
+from types import SimpleNamespace
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import plugins
+from plugins.defence.missions import PerimeterCoordinator
 from ops.headless import make_swarm, run
 from ops.engine import OpsConfig
 
@@ -42,3 +45,11 @@ def test_contain_track_is_nonkinetic_two_shadows_with_standoff():
                 mind = min(mind, math.hypot(a.d.position.x - th[0], a.d.position.z - th[1]))
     assert mind > 0.6 * eng.cfg.standoff, mind                      # never closes inside the standoff ring
     assert 'T1' in eng.metrics['threat_confirm']
+
+
+def test_high_risk_scout_accepts_string_drone_ids():
+    nodes = [
+        SimpleNamespace(id='D1', position=(1, 0, 0), battery=80.0),
+        SimpleNamespace(id='D2', position=(2, 0, 0), battery=70.0),
+    ]
+    assert PerimeterCoordinator.lead_scout(nodes).id == 'D2'

@@ -52,3 +52,40 @@ def test_all_f_keys_run_without_error_and_proof_lines():
         assert ov.key(k) is True
     assert all('<' not in n for n in notes), "'<' breaks Ursina Text markup"
     assert ov.proof_lines()
+
+
+def test_new_keys_drive_existing_mesh_gps_link_and_rth_controls():
+    ov, ds, notes, _ = _overlay()
+    ov.key('f1')
+
+    assert ov.key('i') and ov.engine.online_mode == 'OFFLINE'
+    assert ov.key('q') and ov.engine.cut_gps_all
+    assert ov.key('v') and not ov.engine.ground_link_up
+    assert ov.key('v') and ov.engine.ground_link_up
+
+    for d in ds:
+        d.state = 'flying'
+    assert ov.key('r')
+    assert sum(d.state == 'rth' for d in ds) == 1
+    assert ov._rth_queue
+    ov.pre(1.0)
+    assert sum(d.state == 'rth' for d in ds) >= 2
+    assert any('Staggered RTH queued' in n for n in notes)
+
+
+def test_new_keys_cycle_vehicle_profile_join_reserve_and_rotate_battery():
+    ov, ds, notes, _ = _overlay()
+    ov.key('f1')
+    assert ov.key('d') and ov._vehicle_profiles[ov._vehicle_profile_index] == 'FIXED_WING'
+
+    for d in ds:
+        d.state = 'flying'
+    reserve = ds[-1]
+    reserve.state = 'landed'
+    reserve.battery = 100.0
+    assert ov.key('s') and reserve.state == 'takeoff'
+
+    victim = ds[0]
+    victim.state = 'flying'
+    ov.engine.agents[str(victim.id)].my = ['assigned-task']
+    assert ov.key('b') and victim.battery <= ov.engine.cfg.swap_pct

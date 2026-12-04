@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "package_name": "swarmos-unconfigured",
+  "mode": "CIVILIAN",
+  "sector": "unconfigured",
+  "requested_sector": "UNCONFIGURED",
+  "plugin_id": null,
+  "ai_slot": null,
+  "model_path": null,
+  "actions": [
+    "Action 1",
+    "Action 2",
+    "Action 3"
+  ]
+}

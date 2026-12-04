@@ -18,4 +18,9 @@ register(PluginSpec(
     sector=SECTOR, id='civil.perimeter', group='civilian', title='Shipyard / port / site perimeter patrol',
     summary='Closed perimeter split among drones, continuous patrol; intruder => one drone shadows at standoff and alerts guards.',
     mission=mission, configure=configure, requires=('camera_rgb', 'thermal'), optional=('rtk',), frames=('small_quad', 'medium_hex'),
-    anomaly_kinds=('intruder', 'gate_open', 'fire'), max_alt_m=120.0, extra={'ai_slot': 'security_ai'}))
+    anomaly_kinds=('intruder', 'gate_open', 'fire'), max_alt_m=120.0,
+    extra={
+        'ai_slot': 'security_ai',
+        'actions': ('Perimeter split', 'Cooperative perimeter scan', 'Battery relay'),
+        'detection_classes': ('person', 'vehicle', 'perimeter_intrusion'),
+    }))

@@ -19,4 +19,9 @@ register(PluginSpec(
     sector=SECTOR, id='def.contain_track', group='defence', title='Threat track & contain (non-kinetic)',
     summary='Decentralized bidding picks 2 shadow drones; coverage tasks of diverted drones are re-auctioned; DAG logs THREAT_CONFIRMED.',
     mission=mission, configure=configure, requires=('camera_eo', 'thermal'), optional=('rf_sensor',), frames=('small_quad',),
-    anomaly_kinds=('hostile_uav', 'vehicle', 'personnel'), max_alt_m=350.0, extra={'ai_slot': 'surveillance_ai'}))
+    anomaly_kinds=('hostile_uav', 'vehicle', 'personnel'), max_alt_m=350.0,
+    extra={
+        'ai_slot': 'surveillance_ai',
+        'actions': ('Survey-zone split', 'Cooperative situation scan', 'Battery relay'),
+        'detection_classes': ('hostile_uav', 'vehicle', 'personnel'),
+    }))

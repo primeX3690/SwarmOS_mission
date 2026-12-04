@@ -23,17 +23,27 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SKIP_DIRS = {'__pycache__', '.git', 'dist', 'reports_tmp', '.pytest_cache'}
+SKIP_DIRS = {'__pycache__', '.git', 'dist', 'reports_tmp', '.pytest_cache', 'venv'}
 GROUP_EXCLUDE = {
-    'civilian': {'dirs': ['plugins/defence'], 'files': ['docs/USECASES_DEFENCE.md', 'tests/test_plugins_defence.py', 'build_variant.py', 'tests/test_profiles.py', 'tests/test_sector_build.py', 'docs/USECASES.md', 'docs/ARCHITECTURE_TREE.md', 'docs/SECTORS.md', 'tools/gen_tree.py', 'tools/gen_sectors.py', 'tools/gen_usecases.py'],
-                 'markers': ['plugins.defence', 'def.recon', 'def.overwatch', 'def.contain_track', 'contain_track', 'ISR area']},
-    'defence': {'dirs': ['plugins/civilian'], 'files': ['docs/USECASES_CIVILIAN.md', 'tests/test_plugins_civilian.py', 'build_variant.py', 'tests/test_profiles.py', 'tests/test_sector_build.py', 'docs/USECASES.md', 'docs/ARCHITECTURE_TREE.md', 'docs/SECTORS.md', 'tools/gen_tree.py', 'tools/gen_sectors.py', 'tools/gen_usecases.py'],
+    'civilian': {'dirs': ['plugins/defence'], 'files': ['docs/USECASES_DEFENCE.md', 'tests/test_plugins_defence.py', 'build_variant.py', 'tests/test_profiles.py', 'tests/test_sector_build.py', 'docs/USECASES.md', 'docs/ARCHITECTURE_TREE.md', 'docs/SECTORS.md', 'tools/gen_tree.py', 'tools/gen_sectors.py', 'tools/gen_usecases.py',
+                                                       'reports/sector_matrix.json', 'reports/sector_matrix.md',
+                                                       'reports/sector_cache/def_contain_track.json', 'reports/sector_cache/def_overwatch.json', 'reports/sector_cache/def_recon.json'],
+                 'markers': ['plugins.defence', 'def.recon', 'def.overwatch', 'def.contain_track', 'def.high_risk_perimeter', 'high_risk_perimeter_ai', 'contain_track', 'ISR area']},
+    'defence': {'dirs': ['plugins/civilian'], 'files': ['docs/USECASES_CIVILIAN.md', 'tests/test_plugins_civilian.py', 'tests/test_vision_sector_extensions.py', 'build_variant.py', 'tests/test_profiles.py', 'tests/test_sector_build.py', 'docs/USECASES.md', 'docs/ARCHITECTURE_TREE.md', 'docs/SECTORS.md', 'tools/gen_tree.py', 'tools/gen_sectors.py', 'tools/gen_usecases.py',
+                                                      'reports/sector_matrix.json', 'reports/sector_matrix.md',
+                                                      'reports/sector_cache/civil_agri.json', 'reports/sector_cache/civil_building_inspection.json', 'reports/sector_cache/civil_corporate.json', 'reports/sector_cache/civil_delivery.json', 'reports/sector_cache/civil_government.json', 'reports/sector_cache/civil_linear_patrol.json', 'reports/sector_cache/civil_mining.json', 'reports/sector_cache/civil_perimeter.json', 'reports/sector_cache/civil_railway.json', 'reports/sector_cache/civil_sar.json',
+                                                      'reports/sector_cache/def_overwatch.json'],
                 'markers': ['plugins.civilian', 'civil.agri', 'civil.mining', 'civil.sar', 'civil.perimeter', 'civil.linear_patrol']},
     'full': {'dirs': [], 'files': [], 'markers': []},
 }
 BIG_OUTPUT_DIRS = ['reports']     # keep (small); nothing excluded
 # product-wide documents / checkers that name plugins of BOTH groups (vendor-only, never shipped inside a civilian / defence / sector build)
-VENDOR_ONLY = ['docs/TARGET_APPLICATIONS.md', 'docs/REQUIREMENTS_TRACE.md', 'reports/REQUIREMENTS_STATUS.md', 'tools/verify_requirements.py']
+VENDOR_ONLY = [
+    'docs/TARGET_APPLICATIONS.md', 'docs/REQUIREMENTS_TRACE.md', 'reports/REQUIREMENTS_STATUS.md',
+    'tools/verify_requirements.py', 'build_packager.py',
+    'tests/test_build_packager.py', 'tests/test_gcs_dashboard.py', 'tests/run_sitl_validation.py',
+    'SITL_VALIDATION_GUIDE.md',
+]
 for _g in ('civilian', 'defence'):
     GROUP_EXCLUDE[_g]['files'] += VENDOR_ONLY
 
@@ -71,9 +81,14 @@ def sector_exclusions(variant, sectors, src):
             continue
         mod = fn[:-3]
         files.append(f"{GROUP_DIR[group]}/{fn}")
+        files.append(f"{GROUP_DIR[group]}/models/{mod}")
+        files.append(f"reports/sector_cache/{prefix}_{mod}.json")
         markers += [f"plugins.{group}.{mod}", f"{prefix}.{mod}", f"'{sec}_ai'"]
     # group-wide tests/docs list every sector -> vendor-only, not shipped in a sector build
     files += ['docs/ARCHITECTURE_TREE.md', 'tools/gen_tree.py', 'tools/gen_sectors.py', 'tools/gen_usecases.py', 'tests/test_plugins_civilian.py', 'tests/test_plugins_defence.py', 'docs/USECASES_CIVILIAN.md', 'docs/USECASES_DEFENCE.md', 'docs/SECTORS.md']
+    files += ['reports/sector_matrix.json', 'reports/sector_matrix.md']
+    if group == 'civilian':
+        files.append('plugins/civilian/sectors.py')   # optional helper; narrow builds use ops.sector_algorithms
     files += VENDOR_ONLY
     return files, sorted(set(markers))
 
@@ -125,7 +140,7 @@ def build(variant, out_dir, src=ROOT, make_zip=False, sectors=None):
     manifest = {rel: sha256_file(os.path.join(dst, rel)) for rel in sorted(files)}
     build_id = hashlib.sha256(''.join(manifest.values()).encode()).hexdigest()[:16]
     with open(os.path.join(dst, '_build_flags.py'), 'w') as f:
-        f.write(f'"""Generated by build_variant.py — DO NOT EDIT. Locks the product profile + sector(s)."""\nBUILD_MODE = {mode!r}\nSECTORS = {sectors!r}\nBUILD_ID = {build_id!r}\n')
+        f.write(f'"""Generated by build_variant.py - DO NOT EDIT. Locks product profile and sectors."""\nBUILD_MODE = {mode!r}\nSECTORS = {sectors!r}\nBUILD_ID = {build_id!r}\n')
     manifest['_build_flags.py'] = sha256_file(os.path.join(dst, '_build_flags.py'))
     with open(os.path.join(dst, 'MANIFEST.sha256'), 'w') as f:
         for rel, h in sorted(manifest.items()):
@@ -166,7 +181,7 @@ def verify(dirpath):
         h, rel = line.rstrip('\n').split('  ', 1)
         p = os.path.join(dirpath, rel)
         if not os.path.exists(p) or sha256_file(p) != h:
-            bad.append(rel)
+            bad.append(rel.replace('\\', '/'))
     return bad
 
 
@@ -176,7 +191,7 @@ if __name__ == '__main__':
     ap.add_argument('target', nargs='?', help='dir for verify')
     ap.add_argument('--out', default='dist')
     ap.add_argument('--zip', action='store_true')
-    ap.add_argument('--sector', default='', help='comma list; civilian: agri,mining,railway,utilities,building_inspection,delivery,corporate,government,rescue,security | defence: surveillance,convoy_security')
+    ap.add_argument('--sector', default='', help='comma list; civilian: agri,mining,railway,utilities,building_inspection,delivery,corporate,government,rescue,security | defence: surveillance,convoy_security,high_risk_perimeter')
     a = ap.parse_args()
     if a.variant == 'verify':
         b = verify(a.target)

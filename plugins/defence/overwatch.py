@@ -13,4 +13,9 @@ register(PluginSpec(
     sector=SECTOR, id='def.overwatch', group='defence', title='Convoy / asset overwatch',
     summary='Decentralized formation (virtual leader along the asset path); slot ranks re-form automatically when a drone is lost.',
     mission=mission, requires=('camera_eo',), optional=('thermal', 'rf_sensor'), frames=('small_quad', 'medium_hex'),
-    anomaly_kinds=('ambush_indicator', 'obstruction', 'emitter'), max_alt_m=350.0, extra={'ai_slot': 'convoy_security_ai'}))
+    anomaly_kinds=('ambush_indicator', 'obstruction', 'emitter'), max_alt_m=350.0,
+    extra={
+        'ai_slot': 'convoy_security_ai',
+        'actions': ('Route-sector split', 'Obstruction / route scan', 'Battery relay'),
+        'detection_classes': ('ambush_indicator', 'obstruction', 'emitter'),
+    }))

@@ -18,6 +18,15 @@ Tests: `tests/test_nav_modes.py` (no false alarm on honest GPS across seeds; dra
 Bug found & fixed while testing: RTK on/off flip made old fixes look inconsistent (sigma per fix is now stored).
 **Limit:** spoof slower than INS drift noise-floor is undetectable by this test; both-denied+spoofed needs swarm UWB / terrain cross-check.
 
+## Vehicle-profile flight constraints
+
+The Ursina movement loop applies the selected `D` vehicle profile to horizontal
+velocity. `QUADCOPTER` supports zero-speed hover and holonomic commands;
+`FIXED_WING` and `JET` maintain minimum airspeed and limit heading changes to
+their configured minimum turn radii. The jet profile uses a higher speed limit
+and wider turn/loiter radius. These are simulation-scale kinematic constraints,
+not validated aircraft performance data.
+
 ## Drift budget (12 drones, 900 s GNSS-denied, 3 seeds; reports/drift_budget.md + .png)
 | Configuration | 60 s | 180 s | 300 s | 600 s | 900 s | worst drone @900 s |
 |---|---|---|---|---|---|---|

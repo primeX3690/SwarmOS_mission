@@ -16,6 +16,7 @@ from config import (
 )
 from physics import apply_gravity_correction
 from navigation import Navigator, nav_pos
+from core.vehicle_profiles import constrain_velocity
 
 
 class Drone(Entity):
@@ -39,6 +40,7 @@ class Drone(Entity):
         )
 
         self.id = drone_id
+        self.vehicle_profile = 'QUADCOPTER'
         self.ledger  = []
 
         self.gnss_denied = False
@@ -164,6 +166,7 @@ class Drone(Entity):
             if dist > 0.3:
                 direction = to_home.normalized()
                 self.velocity = Vec3(direction.x * DRONE_SPEED, self.velocity.y, direction.z * DRONE_SPEED)
+                constrain_velocity(self, dt)
                 apply_gravity_correction(self, dt)
                 self.position += self.velocity * dt
                 self.look_at(self.position + Vec3(direction.x, 0, direction.z))
@@ -220,12 +223,7 @@ class Drone(Entity):
         # BUGFIX: speed cap — Mode B / obstacle-push / threat-flee / wind velocity mein
         # accumulate hote the aur drone DRONE_SPEED se kai guna tez ho jaata tha
         # (Mode A mein har frame normalize hota hai, Mode B mein nahi).
-        max_speed = DRONE_SPEED * MAX_SPEED_FACTOR
-        h_speed = math.hypot(self.velocity.x, self.velocity.z)
-        if h_speed > max_speed:
-            k = max_speed / h_speed
-            self.velocity.x *= k
-            self.velocity.z *= k
+        constrain_velocity(self, dt, fallback_max_speed=DRONE_SPEED * MAX_SPEED_FACTOR)
 
         # Altitude hold: real vertical dynamics (gravity vs thrust, PD+I, battery sag, gust) —
         # physics.apply_gravity_correction. (Pehle ad-hoc spring tha aur ye function kahin

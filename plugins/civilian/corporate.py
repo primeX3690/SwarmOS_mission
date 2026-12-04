@@ -13,5 +13,9 @@ register(PluginSpec(
     summary='Scheduled coverage of yards and rooftops: asset audit, safety-rule violations, solar/HVAC faults, with a daily report from the ledger.',
     mission=mission, requires=('camera_rgb',), optional=('thermal', 'rfid_reader'), frames=('small_quad',),
     anomaly_kinds=('asset_missing', 'safety_violation', 'solar_panel_fault', 'blocked_exit'), max_alt_m=60.0,
-    extra={'ai_slot': 'corporate_ai'},
+    extra={
+        'ai_slot': 'corporate_ai',
+        'actions': ('Campus-zone split', 'Asset / rooftop scan', 'Battery relay'),
+        'detection_classes': ('asset', 'person', 'roof_damage', 'vehicle'),
+    },
     notes='Custom AI slot corporate_ai (PPE / asset detector trained on the customer site).'))

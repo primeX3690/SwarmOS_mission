@@ -12,5 +12,10 @@ register(PluginSpec(
     sector=SECTOR, id='civil.linear_patrol', group='civilian', title='Power-line / pipeline patrol (utilities)',
     summary='Asset line is split by arc-length across drones; each patrols its segment out-and-back; relief drones rotate in on low battery.',
     mission=mission, requires=('camera_rgb',), optional=('thermal', 'lidar'), frames=('vtol_wing', 'medium_hex'),
-    anomaly_kinds=('intruder', 'hot_spot', 'vegetation_encroachment', 'conductor_damage', 'pipeline_leak'), max_alt_m=120.0, extra={'ai_slot': 'utilities_ai'},
+    anomaly_kinds=('intruder', 'hot_spot', 'vegetation_encroachment', 'conductor_damage', 'pipeline_leak'), max_alt_m=120.0,
+    extra={
+        'ai_slot': 'utilities_ai',
+        'actions': ('Line-corridor split', 'Insulator / crack scan', 'Battery relay'),
+        'detection_classes': ('insulator', 'crack', 'corrosion', 'vegetation'),
+    },
     notes='Fixed-wing VTOL is the efficient airframe for long corridors (endurance.performance); multirotors for detailed tower inspection.'))

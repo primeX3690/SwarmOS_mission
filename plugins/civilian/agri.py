@@ -13,5 +13,10 @@ register(PluginSpec(
     sector=SECTOR, id='civil.agri', group='civilian', title='Precision agriculture scouting',
     summary='One-click field split: drones divide the field into strips, cover it with multispectral swath, flag stress patches.',
     mission=mission, requires=('camera_ms',), optional=('rtk', 'thermal'), frames=('small_quad', 'vtol_wing'),
-    anomaly_kinds=('pest', 'dry_patch', 'waterlogging'), max_alt_m=120.0, extra={'ai_slot': 'agri_ai'},
+    anomaly_kinds=('pest', 'dry_patch', 'waterlogging'), max_alt_m=120.0,
+    extra={
+        'ai_slot': 'agri_ai',
+        'actions': ('Voronoi field split', 'Crop / stress scan', 'Battery relay'),
+        'detection_classes': ('crop', 'pest', 'dry_patch', 'waterlogging'),
+    },
     notes='Swath width = camera footprint at altitude; endurance.swarm_capability() tells how many drones finish a farm in a given time.'))

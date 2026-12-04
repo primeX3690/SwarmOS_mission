@@ -69,9 +69,10 @@ class OpsDrone:
                 self.state = 'takeoff'
             return
         if s == 'takeoff':
-            self.position = Vec3(self.position.x, min(self.target_flight_height, self.position.y + self.CLIMB * dt), self.position.z)
+            next_y = min(self.target_flight_height, self.position.y + self.CLIMB * dt)
+            self.position = Vec3(self.position.x, next_y, self.position.z)
             self.battery = max(0.0, self.battery - self.drain.pct_per_s(0.0) * dt)
-            if self.position.y >= self.target_flight_height - 1e-6:
+            if next_y >= self.target_flight_height:
                 self.state = 'flying'
             return
         if s == 'landed':
@@ -189,7 +190,7 @@ def demo(seed=5, profile=None, sector=None, plugin=None, seconds=600):
 def _demo(seed, profile, sector, plugin, seconds):
     """Scripted 5-trigger demo without a window.
         python -m ops.headless                                        # generic (FULL) demo, pehle jaisa
-        python -m ops.headless --profile civilian --sector railway    # railway plugin + uske apne anomaly kinds
+        python -m ops.headless --profile civilian --sector <packaged-sector>
         SWARMOS_BUILD_MODE=CIVILIAN SWARMOS_SECTORS=agri python -m ops.headless   # env se bhi wahi
     """
     import os
@@ -279,7 +280,7 @@ if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(description="SwarmOS headless demo (window-less)")
     ap.add_argument('--profile', help="civilian | defence | full (default: env SWARMOS_BUILD_MODE, else FULL)")
-    ap.add_argument('--sector', help="e.g. railway, agri, mining, rescue, security, utilities, ... (comma list ok)")
+    ap.add_argument('--sector', help="sector available in this build (comma list ok)")
     ap.add_argument('--plugin', help="exact plugin id when a sector has more than one")
     ap.add_argument('--seed', type=int, default=5)
     ap.add_argument('--seconds', type=int, default=600)

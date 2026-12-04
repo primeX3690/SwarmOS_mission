@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SwarmOS Ground Station</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">SWARMOS / GROUND CONTROL</div>
+      <h1 id="title">Connecting to active swarm…</h1>
+    </div>
+    <div class="connection"><span id="link-dot"></span><span id="link-status">CONNECTING</span><span id="fleet-count">0 aircraft</span></div>
+  </header>
+  <main>
+    <section class="map-panel">
+      <div class="panel-heading"><div><span class="eyebrow">LIVE SITUATION</span><h2>Tactical map</h2></div><div id="mode-summary">Waiting for telemetry</div></div>
+      <canvas id="map" aria-label="Live multi-drone position map"></canvas>
+      <div class="map-legend"><span><i class="dot link"></i> LINK ACTIVE</span><span><i class="dot edge"></i> EDGE AUTONOMOUS</span><span><i class="dot low"></i> LOW BATTERY</span></div>
+    </section>
+    <aside class="right-column">
+      <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">ACTIVE SECTOR</span><h2 id="sector-name">—</h2></div><span id="mode-badge" class="badge">—</span></div>
+        <div id="actions" class="actions"></div>
+        <p class="hint">Operator requests are queued for review; this dashboard does not directly command flight controls.</p>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">FLEET</span><h2>Telemetry</h2></div></div>
+        <div id="fleet" class="fleet-list"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><span class="eyebrow">VISION</span><h2>Detection alerts</h2></div><span id="alert-count" class="badge">0</span></div>
+        <div id="alerts" class="alerts"></div>
+      </section>
+    </aside>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

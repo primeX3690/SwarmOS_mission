@@ -51,7 +51,8 @@ def test_build_variants_physically_separate_modes():
 def test_core_never_imports_plugin_groups_directly():
     bad = []
     for dp, dn, fn in os.walk(ROOT):
-        if any(x in dp for x in ('/plugins', '/dist', '/tests', '__pycache__')):
+        path_parts = set(os.path.normcase(os.path.normpath(dp)).split(os.sep))
+        if any(os.path.normcase(x) in path_parts for x in ('plugins', 'dist', 'tests', '__pycache__')):
             continue
         for f in fn:
             if f.endswith('.py') and f not in ('build_variant.py',):

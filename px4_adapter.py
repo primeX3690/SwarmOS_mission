@@ -84,7 +84,7 @@ class CppNavProcess:
     """C++ navigator (cpp/nav_node) behind a pipe. Same API subset as PX4NavBridge."""
     def __init__(self, x=0.0, z=0.0, binary=None):
         binary = binary or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cpp', 'nav_node')
-        if os.name == 'nt' and not os.path.exists(binary) and os.path.exists(binary + '.exe'):
+        if os.name == 'nt' and not binary.lower().endswith('.exe') and os.path.exists(binary + '.exe'):
             binary += '.exe'
         if not os.path.exists(binary):
             raise FileNotFoundError(f"C++ navigator not built: {binary}. Run `python tools/check_cpp.py` (it prints the exact build command for this OS), "

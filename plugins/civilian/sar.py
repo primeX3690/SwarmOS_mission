@@ -12,5 +12,11 @@ register(PluginSpec(
     sector=SECTOR, id='civil.sar', group='civilian', title='Search & rescue sweep',
     summary='Dense sweep with thermal camera; every anomaly is geo-tagged, photo-hashed into the ledger and relayed over the mesh.',
     mission=mission, requires=('thermal',), optional=('loudspeaker', 'drop_kit'), frames=('small_quad', 'medium_hex'),
-    anomaly_kinds=('survivor', 'heat_signature', 'vehicle'), max_alt_m=120.0, extra={'ai_slot': 'rescue_ai', 'sensor': 'thermal'},
+    anomaly_kinds=('survivor', 'heat_signature', 'vehicle'), max_alt_m=120.0,
+    extra={
+        'ai_slot': 'rescue_ai',
+        'sensor': 'thermal',
+        'actions': ('Voronoi search split', 'Thermal multi-angle scan', 'Rescue / relay review'),
+        'detection_classes': ('survivor', 'person', 'heat_signature'),
+    },
     notes='Works with no internet (offline mesh); reports reach the gateway/base when any drone has uplink or returns.'))

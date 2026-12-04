@@ -9,6 +9,7 @@ sirf is registry se milta hai. Group ka folder build mein na ho to import hi fai
 PluginSpec = ek use-case: mission factory + engine configuration + required drone capabilities + recommended airframes.
 """
 import importlib
+import os
 import pkgutil
 from dataclasses import dataclass, field
 from typing import Callable
@@ -34,6 +35,18 @@ class PluginSpec:
     notes: str = ''
     extra: dict = field(default_factory=dict)
     sector: str = ''                 # ONE sellable sector inside the group (agri, mining, railway, ... / surveillance, convoy_security)
+    ai_slot: str = ''
+
+    def __post_init__(self):
+        if self.extra is None:
+            self.extra = {}
+        self.ai_slot = self.ai_slot or self.extra.get('ai_slot') or f'{self.sector}_ai'
+        self.extra.setdefault('ai_slot', self.ai_slot)
+
+    @property
+    def ai_model_path(self):
+        module = self.mission.__module__.rsplit('.', 1)[-1]
+        return os.path.join(os.path.dirname(__file__), self.group, 'models', module, 'best.pt')
 
 
 def register(spec):
@@ -43,7 +56,8 @@ def register(spec):
 
 def discover(profile=None):
     """Load only the plugin groups allowed for `profile` (default: build mode). Returns {id: PluginSpec}."""
-    groups = profiles.allowed_groups(profile)
+    enforced_mode = profiles.is_locked() or bool(os.environ.get('SWARMOS_BUILD_MODE'))
+    groups = profiles.allowed_groups(profiles.build_mode() if enforced_mode else profile)
     for g in groups:
         try:
             pkg = importlib.import_module(f"plugins.{g}")

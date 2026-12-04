@@ -13,5 +13,9 @@ register(PluginSpec(
     summary='Drones split the building footprint loop; each pass is one inspection level; every defect is photo-hashed, geo-tagged and relayed.',
     mission=mission, requires=('camera_rgb',), optional=('thermal', 'lidar', 'rtk'), frames=('small_quad', 'medium_hex'),
     anomaly_kinds=('crack', 'water_seepage', 'roof_damage', 'facade_spalling', 'solar_panel_fault'), max_alt_m=120.0,
-    extra={'ai_slot': 'building_inspection_ai'},
+    extra={
+        'ai_slot': 'building_inspection_ai',
+        'actions': ('Facade-zone split', 'Multi-angle facade scan', 'Battery relay'),
+        'detection_classes': ('crack', 'facade_damage', 'roof_damage'),
+    },
     notes='Near-structure flight: use RTK/VIO (GNSS multipath at facades). Custom AI slot building_inspection_ai (crack/seepage segmentation).'))

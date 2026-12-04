@@ -27,6 +27,7 @@
 #     jammer band nahi hota tha, threat-pulse time.dt (~0.016) se chalta tha (pulse nahi hota tha).
 
 import math
+import os
 import random
 import time as pytime
 
@@ -64,6 +65,7 @@ from obstacle import create_obstacle, avoid_obstacle, deflect_target
 from threat import create_threat, flee_threat, surround_threat
 from jammer import create_jammer_zone, update_signal
 from ops.ursina_bridge import OpsOverlay      # v3: mission-ops overlay (F1-F9), see ops/ursina_bridge.py
+from ops.keymap import legend_lines
 
 
 # ------------------------------------------------
@@ -163,8 +165,8 @@ info_label = Text(
     position=(-0.85, 0.40), scale=0.7, color=color.white,
 )
 fkeys_label = Text(
-    text="F1=Launch mission  F2=GPS+Link cut  F3=Threat  F4=Kill/Hack  F5=RTH  F6=Battery  F7=Online/Offline/Auto  F8=Anomaly  F9=Next use-case  C=Camera  P=14-point proof",
-    position=(-0.85, -0.46), scale=0.7, color=color.yellow,
+    text="\n".join(legend_lines()),
+    position=(-0.85, -0.46), scale=0.55, color=color.yellow,
 )
 count_label = Text(text=f"Active Drones: {len(drones)}", position=(-0.85, 0.36), scale=0.8, color=color.light_gray)
 status_label = Text(text="Obstacle: OFF | Threat: OFF", position=(-0.85, 0.32), scale=0.8, color=color.orange)
@@ -323,7 +325,14 @@ def _ops_on_kill(victim):
 
 
 ops = OpsOverlay(drones, show_notification, log_mission_event, hud_label=ops_label,
-                 threat_visual=_ops_threat_visual, spawn_marker=_ops_marker, on_kill=_ops_on_kill)
+                 threat_visual=_ops_threat_visual, spawn_marker=_ops_marker, on_kill=_ops_on_kill,
+                 key_legend_label=fkeys_label)
+
+gcs_telemetry = None
+if os.environ.get('SWARMOS_GCS_URL'):
+    from gcs_dashboard.publisher import TelemetryPublisher
+
+    gcs_telemetry = TelemetryPublisher(os.environ['SWARMOS_GCS_URL'])
 
 
 def update():
@@ -440,6 +449,13 @@ def update():
         drain_battery(d, dt, BATTERY_DRAIN_RATE)
         if d.battery <= BATTERY_LOW_THRESHOLD and d.state == 'flying':
             d.start_rth()
+
+    if gcs_telemetry is not None:
+        default_mode = (
+            'LINK_ACTIVE' if ops.engine is None or ops.engine.ground_link_up
+            else 'EDGE_AUTONOMOUS'
+        )
+        gcs_telemetry.submit(drones, default_mode)
 
     sync_timer += 1
     if sync_timer >= SYNC_INTERVAL:

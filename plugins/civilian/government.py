@@ -13,5 +13,9 @@ register(PluginSpec(
     summary='Ward/zone survey split among drones; encroachment, illegal construction, road damage and blocked drains are geo-tagged with photo hashes for the officer.',
     mission=mission, requires=('camera_rgb',), optional=('thermal', 'rtk', 'lidar'), frames=('small_quad', 'vtol_wing'),
     anomaly_kinds=('encroachment', 'illegal_construction', 'road_damage', 'blocked_drain', 'waterlogging'), max_alt_m=120.0,
-    extra={'ai_slot': 'government_ai'},
+    extra={
+        'ai_slot': 'government_ai',
+        'actions': ('Municipal-zone split', 'Road / flood scan', 'Battery relay'),
+        'detection_classes': ('flood', 'road_damage', 'encroachment', 'obstruction'),
+    },
     notes='Custom AI slot government_ai (change-detection vs. the last survey).'))

@@ -83,6 +83,7 @@ class Agent:
     def __init__(self, eng, drone):
         self.e, self.d, self.id = eng, drone, str(drone.id)
         self.peers = {}
+        self.mesh_state = {}
         self.tasks = {}
         self.ts = {}
         self.my = []
@@ -132,6 +133,14 @@ class Agent:
         kind, b = m['kind'], m['body']
         if kind == 'HB':
             self._on_hb(src, b)
+            return
+        if kind in ('VIO', 'BATTERY', 'DAG'):
+            self.mesh_state.setdefault(src, {})[kind] = b
+            self.mesh_state[src]['received_at'] = self.e.t
+            if m['ttl'] > 0:
+                forwarded = dict(m)
+                forwarded['ttl'] = m['ttl'] - 1
+                self.e.radio(self, forwarded)
             return
         if kind == 'MISSION':
             self._adopt(b)
